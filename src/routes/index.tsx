@@ -37,8 +37,8 @@ function Index() {
       <Nav />
       <Hero />
       <About />
-      <Experience />
       <Projects />
+      <Experience />
       <Vision />
       <Contact />
       <Footer />
