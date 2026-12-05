@@ -16,13 +16,13 @@ export const Route = createFileRoute("/")({
       {
         name: "description",
         content:
-          "Portfolio of Shannon Holmes — Associate Software Engineer building full-stack, AI, and workflow-driven software with technical precision and design taste.",
+          "Portfolio of Shannon Holmes — Computer Information Systems graduate and Full Stack Developer Intern with experience in software testing, full-stack development, IT support, and data analytics.",
       },
       { property: "og:title", content: "Shannon Holmes — Software Engineer" },
       {
         property: "og:description",
         content:
-          "Full-stack, AI, and workflow systems portfolio. React · Node · Python · SQL · Power BI.",
+          "Software development, software quality, IT, and data analytics portfolio.",
       },
       { property: "og:type", content: "website" },
     ],
@@ -37,8 +37,8 @@ function Index() {
       <Nav />
       <Hero />
       <About />
-      <Projects />
       <Experience />
+      <Projects />
       <Vision />
       <Contact />
       <Footer />
