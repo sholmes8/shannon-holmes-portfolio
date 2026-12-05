@@ -4,119 +4,113 @@ import { Section } from "./Section";
 
 const timeline = [
   {
-    period: "Oct 2025 — Present",
-    role: "Fulfillment Specialist",
-    org: "Cogency Global Inc. · Enterprise Compliance Services",
-    body: "Drive operational accuracy across regulated corporate filing workflows, compliance processing, and structured business documentation systems.",
-    bullets: [
-      "Process high-volume corporate filings and compliance records while maintaining strict data accuracy standards.",
-      "Identify filing inconsistencies and workflow bottlenecks across multi-step operational processes.",
-      "Analyze workflow trends and operational discrepancies to improve reporting visibility and processing efficiency.",
+    "period": "Jun 2026 – Present",
+    "role": "Full Stack Developer Intern",
+    "org": "VetsEZ · Remote",
+    "body": "Software testing and engineering collaboration in a federal healthcare environment.",
+    "bullets": [
+      "Execute automated software testing, analyze application behavior, and evaluate system functionality to improve software reliability, performance, and quality.",
+      "Collaborate with cross-functional engineering teams to troubleshoot technical issues, review code and technical documentation, and manage development activities using Jira, GitHub, and Agile/Scrum methodologies."
     ],
-    tags: ["Compliance", "Workflow Operations", "Structured Data", "Process Improvement"],
+    "tags": [
+      "Software QA",
+      "Test Execution",
+      "Debugging",
+      "Jira",
+      "GitHub",
+      "Agile/Scrum"
+    ]
   },
   {
-    period: "Apr 2025 — Dec 2025",
-    role: "Front Desk Associate",
-    org: "Reston Radiology Consultants · Healthcare Operations",
-    body: "Managed patient workflow coordination, healthcare records, and EMR-driven front-office operations in a fast-paced clinical environment.",
-    bullets: [
-      "Coordinated patient scheduling, EMR documentation, and healthcare data entry across daily operations.",
-      "Maintained secure insurance and patient records with strong attention to compliance and accuracy.",
-      "Improved workflow organization through structured documentation management and operational support.",
+    "period": "Oct 2025 – Jun 2026",
+    "role": "Fulfillment Specialist",
+    "org": "Cogency Global Inc.",
+    "body": "Enterprise compliance operations and business process improvement.",
+    "bullets": [
+      "Processed and validated 1,000+ corporate filings and compliance records across enterprise systems.",
+      "Analyzed data discrepancies and recommended workflow improvements to support regulatory compliance."
     ],
-    tags: ["Healthcare Systems", "EMR", "Scheduling", "Records Management"],
-  },
-
-  {
-    period: "Jun 2024 – Dec 2024",
-    role: "IT Assistant",
-    org: "Florida State University · Information Technology Services",
-    body: "Delivered technical support and workstation troubleshooting across university systems, software environments, and end-user operations.",
-    bullets: [
-      "Resolved hardware, software, and workstation issues for students, faculty, and staff in a high-volume IT environment.",
-      "Configured desktops, peripherals, and software applications to improve system reliability and usability.",
-      "Documented troubleshooting procedures and ticket resolutions to streamline future technical support workflows.",
-    ],
-    tags: ["IT Support", "Troubleshooting", "System Configuration", "End-User Support"],
-  },
-
-  {
-    period: "May 2024 – Nov 2024",
-    role: "Customer Service & Compliance Analyst",
-    org: "Delvepoint / IRB Search · Compliance & Verification Operations",
-    body: "Performed structured compliance analysis, operational reporting, and large-scale data validation within regulated verification workflows.",
-    bullets: [
-      "Validated and analyzed compliance data across 700+ client records while maintaining reporting accuracy.",
-      "Improved workflow efficiency through automated validation and integrity-checking processes.",
-      "Generated operational reports and resolved compliance-related workflow discrepancies.",
-    ],
-    tags: ["Compliance Analytics", "Structured Data", "Reporting", "Workflow Analysis"],
-  },
-
-  {
-    period: "Jun 2020 – May 2024",
-    role: "Healthcare & Data Operations Specialist",
-    org: "Heritage Family Practice · Healthcare Information Systems",
-    body: "Oversaw healthcare workflow operations, EMR data management, scheduling coordination, and patient information systems.",
-    bullets: [
-      "Managed and migrated 2,000+ patient records within NextGen EMR systems while ensuring HIPAA compliance.",
-      "Optimized scheduling, insurance verification, and workflow operations for 50+ daily patients.",
-      "Reduced documentation errors through structured data validation and operational process improvements.",
-    ],
-    tags: ["EMR", "Healthcare Data", "HIPAA", "Workflow Operations"],
-  },
-
-  {
-    period: "May 2022 — Sep 2022",
-    role: "Customer Service Representative",
-    org: "Avis / Budget Group, Inc. · Customer Operations",
-    body: "Handled enterprise reservation systems, customer database operations, and service coordination within a high-volume transportation environment.",
-    bullets: [
-      "Operated enterprise reservation and customer management systems to support daily business operations.",
-      "Maintained accurate customer records while resolving service and scheduling issues efficiently.",
-      "Delivered operational and customer support within a fast-paced service environment.",
-    ],
-    tags: ["Customer Systems", "Databases", "Operations", "Service Support"],
+    "tags": [
+      "Data Validation",
+      "Compliance",
+      "Workflow Analysis"
+    ]
   },
   {
-    period: "Jan 2021 — May 2022",
-    role: "Mobile Expert",
-    org: "Boost Mobile · Consumer Technology Support",
-    body: "Provided technical troubleshooting, mobile device configuration, and customer-facing technology support services.",
-    bullets: [
-      "Diagnosed and resolved mobile hardware, software, and connectivity issues for customers.",
-      "Configured smartphones, applications, and account settings to improve usability and device performance.",
-      "Delivered technical assistance and product support across mobile services and consumer technology systems.",
+    "period": "Apr 2025 – Dec 2025",
+    "role": "Front Desk Associate",
+    "org": "Reston Radiology Consultants",
+    "body": "Healthcare operations and secure electronic records.",
+    "bullets": [
+      "Managed patient scheduling, electronic medical records, and healthcare data entry.",
+      "Verified insurance information and maintained secure, accurate patient documentation."
     ],
-    tags: ["Mobile Tech", "Technical Support", "Troubleshooting", "Device Configuration"],
+    "tags": [
+      "Healthcare Systems",
+      "EMR",
+      "Data Entry"
+    ]
   },
   {
-    period: "2023 — Present",
-    role: "Independent Software & Data Projects",
-    org: "Self-Directed Development",
-    body:
-      "Built full-stack, analytics, and AI-integrated applications focused on workflow systems, operational tooling, and data-driven decision making.",
-    bullets: [
-      "Developed AI-powered and full-stack applications using React, Node.js, and APIs.",
-      "Built workflow analysis, ETL, and reporting projects using SQL, Python, and Power BI.",
-      "Designed systems focused on operational efficiency, analytics, and scalable workflows.",
+    "period": "Jun 2024 – Dec 2024",
+    "role": "Information Technology Assistant",
+    "org": "Florida State University",
+    "body": "Technical support for university systems and users.",
+    "bullets": [
+      "Resolved 100+ hardware, software, and network support requests in a university IT environment.",
+      "Configured workstations, operating systems, and applications; documented technical resolutions."
     ],
-    tags: ["Full-Stack", "AI Integration", "Analytics", "Workflow Systems"],
+    "tags": [
+      "IT Support",
+      "Troubleshooting",
+      "Networking"
+    ]
   },
   {
-    period: "2021 — 2026",
-    role: "B.S. Computer Information Systems",
-    org: "Florida A&M University",
-    body:
-      "Built a foundation in systems analysis, databases, software development, networking, and applied business technology.",
-    bullets: [
-      "Studied systems analysis, database management, and software development.",
-      "Built technical projects connecting analytics, workflows, and operational systems.",
-      "Developed applied knowledge in networking, programming, and enterprise systems.",
+    "period": "May 2024 – Nov 2024",
+    "role": "Customer Service & Compliance Analyst",
+    "org": "Delvepoint / IRB Search",
+    "body": "Data integrity and compliance reporting.",
+    "bullets": [
+      "Validated structured compliance data for 1,000+ client records and resolved data inconsistencies.",
+      "Automated FTP/SFTP integrity checks and generated operational reports to support data accuracy."
     ],
-    tags: ["CIS", "Systems Analysis", "Databases", "Software Development"],
+    "tags": [
+      "Data Validation",
+      "FTP/SFTP",
+      "Reporting"
+    ]
   },
+  {
+    "period": "Jun 2020 – May 2024",
+    "role": "Healthcare & Data Operations Specialist",
+    "org": "Heritage Family Practice",
+    "body": "Healthcare information systems and records management.",
+    "bullets": [
+      "Managed and validated 2,000+ patient records in NextGen EMR while supporting HIPAA compliance.",
+      "Supported electronic record migration, scheduling, and insurance verification workflows."
+    ],
+    "tags": [
+      "EMR",
+      "Healthcare Data",
+      "HIPAA"
+    ]
+  },
+  {
+    "period": "Jan 2021 – May 2022",
+    "role": "Mobile Expert",
+    "org": "Boost Mobile",
+    "body": "Consumer technology and end-user support.",
+    "bullets": [
+      "Diagnosed and resolved mobile device hardware, software, and connectivity issues.",
+      "Configured smartphones, applications, and account settings; provided end-user technical support."
+    ],
+    "tags": [
+      "IT Support",
+      "Mobile Devices",
+      "Troubleshooting"
+    ]
+  }
 ];
 
 export function Experience() {
@@ -141,12 +135,12 @@ export function Experience() {
           <span className="text-gradient italic">systems and software.</span>
         </>
       }
-      description="The same instincts that run a regulated compliance workflow show up in how I architect software — workflow first, audit by default, operators as users."
+      description="Professional experience across software quality, engineering collaboration, IT support, healthcare systems, and business operations."
     >
       <div className="relative max-w-5xl mx-auto">
         <div className="flex items-center justify-between gap-4 mb-6">
           <button
-            onClick={prev}
+            aria-label="Previous experience" onClick={prev}
             className="h-11 w-11 rounded-full border border-border bg-background/60 text-primary hover:bg-primary hover:text-background transition-all duration-300"
           >
             ←
@@ -157,7 +151,7 @@ export function Experience() {
           </div>
 
           <button
-            onClick={next}
+            aria-label="Next experience" onClick={next}
             className="h-11 w-11 rounded-full border border-border bg-background/60 text-primary hover:bg-primary hover:text-background transition-all duration-300"
           >
             →
@@ -224,7 +218,7 @@ export function Experience() {
           {timeline.map((t, index) => (
             <button
               key={t.role}
-              onClick={() => setCurrent(index)}
+              aria-label={`View ${t.role} at ${t.org}`} onClick={() => setCurrent(index)}
               className={`h-2 rounded-full transition-all duration-300 ${
                 index === current
                   ? "w-8 bg-primary"
