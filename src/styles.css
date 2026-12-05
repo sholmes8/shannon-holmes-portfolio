@@ -49,44 +49,42 @@
 :root {
   --radius: 0.75rem;
 
-  /* Custom palette tokens */
-  --obsidian: oklch(0.16 0.005 60);     /* #111111 */
-  --graphite: oklch(0.21 0.005 60);     /* #1A1A1A */
-  --ash: oklch(0.71 0.012 70);          /* #A8A29E */
-  --stone: oklch(0.84 0.013 75);        /* #D6D3D1 */
-  --amber-glow: oklch(0.74 0.085 65);   /* #D4A373 */
-  --champagne: oklch(0.83 0.075 80);    /* #E6C79C */
-  --caramel: oklch(0.62 0.08 55);       /* #B08968 */
+  /* Monochrome luxury palette; legacy token names retained for component compatibility. */
+  --obsidian: #080808;
+  --graphite: #1c1c1c;
+  --ash: #b5b5b5;
+  --stone: #e5e5e5;
+  --amber-glow: #c0c0c0;
+  --champagne: #fafafa;
+  --caramel: #a7a7a7;
 
-  /* Semantic mapping → dark cinematic by default */
   --background: var(--obsidian);
-  --foreground: oklch(0.93 0.008 75);
-  --card: oklch(0.19 0.005 60);
-  --card-foreground: oklch(0.93 0.008 75);
-  --popover: oklch(0.19 0.005 60);
-  --popover-foreground: oklch(0.93 0.008 75);
-  --primary: var(--amber-glow);
-  --primary-foreground: oklch(0.12 0.005 60);
-  --secondary: oklch(0.25 0.005 60);
-  --secondary-foreground: oklch(0.93 0.008 75);
-  --muted: oklch(0.22 0.005 60);
-  --muted-foreground: oklch(0.65 0.012 70);
-  --accent: var(--champagne);
-  --accent-foreground: oklch(0.12 0.005 60);
-  --destructive: oklch(0.62 0.2 25);
-  --destructive-foreground: oklch(0.98 0 0);
-  --border: oklch(1 0 0 / 8%);
-  --input: oklch(1 0 0 / 10%);
-  --ring: var(--amber-glow);
+  --foreground: #fafafa;
+  --card: #141414;
+  --card-foreground: #fafafa;
+  --popover: #181818;
+  --popover-foreground: #fafafa;
+  --primary: #e5e5e5;
+  --primary-foreground: #080808;
+  --secondary: #242424;
+  --secondary-foreground: #fafafa;
+  --muted: #202020;
+  --muted-foreground: #b5b5b5;
+  --accent: #c0c0c0;
+  --accent-foreground: #080808;
+  --destructive: #d1d1d1;
+  --destructive-foreground: #080808;
+  --border: rgb(255 255 255 / 14%);
+  --input: rgb(255 255 255 / 20%);
+  --ring: #e5e5e5;
 
-  /* Effects */
-  --gradient-warm: radial-gradient(ellipse at top left, oklch(0.74 0.085 65 / 0.22), transparent 55%),
-                   radial-gradient(ellipse at bottom right, oklch(0.62 0.08 55 / 0.18), transparent 55%);
-  --gradient-text: linear-gradient(135deg, var(--champagne) 0%, var(--amber-glow) 50%, var(--caramel) 100%);
-  --shadow-amber: 0 0 60px -20px oklch(0.74 0.085 65 / 0.55);
-  --shadow-card: 0 30px 80px -40px oklch(0 0 0 / 0.6), 0 0 0 1px oklch(1 0 0 / 0.04);
-  --glass: oklch(1 0 0 / 0.03);
-  --glass-border: oklch(1 0 0 / 0.08);
+  --gradient-warm: radial-gradient(ellipse at 85% 12%, rgb(192 192 192 / 12%), transparent 54%),
+                   radial-gradient(ellipse at 10% 85%, rgb(250 250 250 / 5%), transparent 58%);
+  --gradient-text: linear-gradient(115deg, #fafafa 0%, #d9d9d9 40%, #a7a7a7 76%, #e5e5e5 100%);
+  --shadow-amber: 0 10px 38px -16px rgb(229 229 229 / 24%);
+  --shadow-card: 0 24px 64px -32px rgb(0 0 0 / 75%), 0 0 0 1px rgb(255 255 255 / 4%);
+  --glass: rgb(255 255 255 / 4%);
+  --glass-border: rgb(255 255 255 / 14%);
 }
 
 @layer base {
@@ -115,19 +113,21 @@
 
   .glass {
     background: var(--glass);
-    backdrop-filter: blur(20px) saturate(140%);
-    -webkit-backdrop-filter: blur(20px) saturate(140%);
+    backdrop-filter: blur(20px) saturate(100%);
+    -webkit-backdrop-filter: blur(20px) saturate(100%);
     border: 1px solid var(--glass-border);
   }
 
   .glass-strong {
-    background: oklch(0.19 0.005 60 / 0.6);
-    backdrop-filter: blur(28px) saturate(160%);
-    -webkit-backdrop-filter: blur(28px) saturate(160%);
+    background: rgb(16 16 16 / 88%);
+    backdrop-filter: blur(28px) saturate(100%);
+    -webkit-backdrop-filter: blur(28px) saturate(100%);
     border: 1px solid var(--glass-border);
   }
 
   .warm-glow { background: var(--gradient-warm); }
+  .portfolio-hero-image { filter: grayscale(100%); }
+  @media (prefers-reduced-motion: reduce) { .animate-float, .shimmer { animation: none; } }
   .shadow-amber { box-shadow: var(--shadow-amber); }
   .shadow-card { box-shadow: var(--shadow-card); }
 
