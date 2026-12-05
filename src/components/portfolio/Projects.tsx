@@ -20,139 +20,272 @@ type Project = {
   deploy: string[];
   features: string[];
   architecture: { from: string; to: string; via: string }[];
-  image: string;
+  image?: string;
   links: { label: string; href: string; type: "demo" | "github" | "case" }[];
 };
 
 const projects: Project[] = [
   {
-    index: "01",
-    title: "STYLZ Career AI",
-    tag: "Flagship · AI SaaS",
-    summary:
-      "AI-powered resume optimization platform pairing OpenAI with a clean full-stack architecture — built for job seekers who need recruiter-grade output in minutes.",
-    problem:
-      "Job seekers spend hours rewriting resumes for every role with no guarantee of ATS or recruiter alignment.",
-    solution:
-      "A React client posts resume + JD to a Node/Express API, which orchestrates a structured OpenAI prompt, validates the JSON response, and streams the rewritten resume back to the UI.",
-    impact:
-      "Cuts resume tailoring from hours to under two minutes with structured, recruiter-ready output.",
-    frontend: ["React", "Tailwind", "Vite"],
-    backend: ["Node.js", "Express", "OpenAI API"],
-    data: ["JSON schema", "In-memory cache"],
-    deploy: ["Vercel", "GitHub Actions"],
-    features: [
-      "Structured LLM output parsed against a strict JSON schema",
-      "Rate-limited API with retry + graceful error handling",
-      "Stateless architecture — horizontally scalable on edge",
+    "index": "01",
+    "title": "STYLZ Career AI",
+    "tag": "Full-Stack Software · Live",
+    "summary": "A deployed React and Node.js platform for résumé analysis and job-match scoring using the OpenAI API.",
+    "problem": "Job seekers need a practical way to compare a résumé with job requirements.",
+    "solution": "Built a web interface and backend API that use AI to analyze résumé content and provide job-alignment feedback.",
+    "impact": "Demonstrates full-stack application development and applied AI integration.",
+    "frontend": [
+      "React",
+      "Vite"
     ],
-    architecture: [
-      { from: "Client", to: "API", via: "POST /optimize" },
-      { from: "API", to: "OpenAI", via: "structured prompt" },
-      { from: "OpenAI", to: "Client", via: "validated JSON" },
+    "backend": [
+      "Node.js",
+      "Express",
+      "OpenAI API"
     ],
-    image: stylz,
-    links: [
-      { label: "Live Demo", href: "https://stylz-career-ai.vercel.app", type: "demo" },
-      { label: "GitHub", href: "https://github.com/sholmes8/stylz-career-ai", type: "github" },
+    "data": [
+      "Résumé and job description inputs"
     ],
+    "deploy": [
+      "Vercel"
+    ],
+    "features": [
+      "Résumé analysis",
+      "Job-match scoring",
+      "Client-server API integration"
+    ],
+    "architecture": [
+      {
+        "from": "React client",
+        "to": "Node.js API",
+        "via": "request"
+      },
+      {
+        "from": "Node.js API",
+        "to": "OpenAI API",
+        "via": "analysis"
+      }
+    ],
+    "image": stylz,
+    "links": [
+      {
+        "label": "Live Demo",
+        "href": "https://stylz-career-ai.vercel.app",
+        "type": "demo"
+      },
+      {
+        "label": "GitHub",
+        "href": "https://github.com/sholmes8/stylz-career-ai",
+        "type": "github"
+      }
+    ]
   },
   {
-    index: "02",
-    title: "Business Filing Workflow System",
-    tag: "Enterprise · Workflow",
-    summary:
-      "Workflow-oriented compliance and filing management system modeled on enterprise operations — designed to align software with how filing teams actually operate (throughput, SLAs, and audits).",
-    problem:
-      "Compliance teams manage filings across spreadsheets, email, and ad-hoc tools, which fragments work, hides risk, and breaks auditability.",
-    solution:
-      "A stage-based operational pipeline modeled in software: normalized Postgres schema, role-based REST endpoints, and an append-only audit log. The UI provides SLA visibility and exception workflows so operators focus on high-value decisions.",
-    impact:
-      "Improves operational throughput, reduces missed SLAs, and creates an auditable source of truth — demonstrating applied systems thinking and workflow-driven software design.",
-    frontend: ["React", "TypeScript", "Recharts"],
-    backend: ["Node.js", "Express", "REST"],
-    data: ["PostgreSQL", "Audit log table"],
-    deploy: ["Render", "GitHub"],
-    features: [
-      "Stage-based filing pipeline with role permissions",
-      "Append-only audit log for full compliance traceability",
-      "Operational KPI dashboard for filings, SLAs, exceptions",
+    "index": "02",
+    "title": "STYLZ Pro",
+    "tag": "Software Product Design · In Development",
+    "summary": "SaaS product planning for beauty and wellness professionals.",
+    "problem": "Independent professionals need tools to organize clients, appointments, and daily business operations.",
+    "solution": "Defined user roles, scheduling workflows, product requirements, and relational data models.",
+    "impact": "Establishes a foundation for future implementation; not a launched product.",
+    "frontend": [
+      "Interface design"
     ],
-    architecture: [
-      { from: "Operator UI", to: "REST API", via: "auth + RBAC" },
-      { from: "REST API", to: "Postgres", via: "transactional writes" },
-      { from: "Postgres", to: "Dashboard", via: "SLA aggregates" },
+    "backend": [
+      "Requirements & system design"
     ],
-    image: filing,
-    links: [
-      { label: "Case Study", href: "#", type: "case" },
-      { label: "GitHub", href: "https://github.com/sholmes8/business-filing-processor", type: "github" },
+    "data": [
+      "Relational data modeling"
     ],
+    "deploy": [
+      "In development"
+    ],
+    "features": [
+      "Customer and professional user roles",
+      "Scheduling workflows",
+      "Product requirements and data models"
+    ],
+    "architecture": [
+      {
+        "from": "User roles",
+        "to": "Scheduling workflows",
+        "via": "requirements"
+      },
+      {
+        "from": "Workflows",
+        "to": "Data model",
+        "via": "design"
+      }
+    ],
+    "links": []
   },
   {
-    index: "03",
-    title: "EHR Data Migration & Analytics",
-    tag: "Healthcare · Data",
-    summary:
-      "Simulated healthcare data migration pipeline with reporting layer — mapping legacy EHR records into a clean analytical model with Power BI dashboards.",
-    problem:
-      "Legacy EHR exports arrive inconsistent and unreconciled, blocking analytics and clinical reporting.",
-    solution:
-      "Python ETL extracts raw exports, validates against a target schema, loads into SQL, and feeds Power BI semantic models for leadership-ready dashboards.",
-    impact:
-      "Delivers a validated source-to-target pipeline and dashboards leadership can act on day one.",
-    frontend: ["Power BI"],
-    backend: ["Python", "Pandas"],
-    data: ["SQL", "Star schema", "Validation rules"],
-    deploy: ["Local + scheduled jobs"],
-    features: [
-      "Source-to-target mapping with validation and reconciliation",
-      "Dashboards on patient volume, throughput, and data quality",
-      "HIPAA-aware handling patterns and runbook documentation",
+    "index": "03",
+    "title": "STYLZ Studios",
+    "tag": "Web Development · Live",
+    "summary": "A deployed studio website with Cloudflare hosting and D1-backed email sign-up.",
+    "problem": "A web design and development studio needs a public presence and a way to collect launch interest.",
+    "solution": "Built and deployed the website with an email sign-up backed by Cloudflare D1.",
+    "impact": "Demonstrates web deployment and database-backed functionality.",
+    "frontend": [
+      "Web interface"
     ],
-    architecture: [
-      { from: "Legacy EHR", to: "Python ETL", via: "extract + clean" },
-      { from: "Python ETL", to: "SQL Warehouse", via: "validated load" },
-      { from: "SQL", to: "Power BI", via: "semantic model" },
+    "backend": [
+      "Cloudflare"
     ],
-    image: ehr,
-    links: [
-      { label: "Case Study", href: "#", type: "case" },
-      { label: "GitHub", href: "https://github.com/sholmes8/ehr-data-migration-project", type: "github" },
+    "data": [
+      "D1"
     ],
+    "deploy": [
+      "Cloudflare"
+    ],
+    "features": [
+      "Public website",
+      "Email signup",
+      "Cloudflare hosting"
+    ],
+    "architecture": [
+      {
+        "from": "Website",
+        "to": "Signup handler",
+        "via": "form submission"
+      },
+      {
+        "from": "Signup handler",
+        "to": "D1",
+        "via": "store email"
+      }
+    ],
+    "links": [
+      {
+        "label": "Live Website",
+        "href": "https://stylzstudios.com",
+        "type": "demo"
+      }
+    ]
   },
   {
-    index: "04",
-    title: "STEMSync Mobile",
-    tag: "Mobile · Education",
-    summary:
-      "STEM mentorship and resource platform connecting students with mentors and curated opportunities — built mobile-first with a clean component architecture.",
-    problem:
-      "Underrepresented STEM students lack structured access to mentors and curated learning resources.",
-    solution:
-      "Android client (Java) backed by Firebase for auth, Firestore for matching, and Cloud Messaging for realtime mentor/mentee notifications.",
-    impact:
-      "Creates a low-friction matching flow and curated feed that gets students into mentorship faster.",
-    frontend: ["Java", "Android SDK", "XML layouts"],
-    backend: ["Firebase Auth", "Cloud Functions"],
-    data: ["Firestore", "Realtime DB"],
-    deploy: ["Google Play (internal)"],
-    features: [
-      "Mentor/mentee matching flow with realtime messaging",
-      "Curated resource feed and structured onboarding",
-      "Shipped from research → prototype → build",
+    "index": "04",
+    "title": "Business Filing Workflow Analysis",
+    "tag": "Data Analytics",
+    "summary": "SQL, Excel, and Power BI analysis of filing workflows and operational turnaround metrics.",
+    "problem": "Operational teams need visibility into bottlenecks and processing performance.",
+    "solution": "Analyzed filing data and visualized turnaround metrics to identify workflow issues.",
+    "impact": "Demonstrates data analysis, reporting, and business process improvement.",
+    "frontend": [
+      "Power BI",
+      "Excel"
     ],
-    architecture: [
-      { from: "Android Client", to: "Firebase Auth", via: "OAuth flow" },
-      { from: "Client", to: "Firestore", via: "match queries" },
-      { from: "Cloud Fn", to: "Client", via: "FCM push" },
+    "backend": [
+      "SQL analysis"
     ],
-    image: stemsync,
-    links: [
-      { label: "Live Demo", href: "#", type: "demo" },
-      { label: "GitHub Coming Soon", href: "#", type: "disabled" },
+    "data": [
+      "Filing data"
     ],
+    "deploy": [
+      "Portfolio case study"
+    ],
+    "features": [
+      "Turnaround metrics",
+      "Workflow bottleneck analysis",
+      "Operational reporting"
+    ],
+    "architecture": [
+      {
+        "from": "Filing data",
+        "to": "SQL & Excel",
+        "via": "analysis"
+      },
+      {
+        "from": "Analysis",
+        "to": "Power BI",
+        "via": "visualization"
+      }
+    ],
+    "image": filing,
+    "links": []
   },
+  {
+    "index": "05",
+    "title": "STEMSync",
+    "tag": "Android Application",
+    "summary": "A mobile application designed to support STEM mentorship and access to resources.",
+    "problem": "Students need a way to discover mentorship and educational opportunities.",
+    "solution": "Developed an Android application using Kotlin, Firebase, and Android Studio.",
+    "impact": "Demonstrates mobile development and a user-centered approach to STEM engagement.",
+    "frontend": [
+      "Kotlin",
+      "Android Studio"
+    ],
+    "backend": [
+      "Firebase"
+    ],
+    "data": [
+      "Firebase"
+    ],
+    "deploy": [
+      "Academic application"
+    ],
+    "features": [
+      "STEM mentorship",
+      "Mobile interface",
+      "Firebase integration"
+    ],
+    "architecture": [
+      {
+        "from": "Android client",
+        "to": "Firebase",
+        "via": "integration"
+      }
+    ],
+    "image": stemsync,
+    "links": []
+  },
+  {
+    "index": "06",
+    "title": "EHR Data Migration & Analytics",
+    "tag": "Healthcare Data · Simulation",
+    "summary": "A simulated healthcare data migration and reporting project.",
+    "problem": "Inconsistent legacy data can complicate reporting and migration.",
+    "solution": "Modeled data cleaning, validation, and reporting using Python, SQL, and Power BI.",
+    "impact": "Demonstrates healthcare data workflows using a simulated project, not patient data.",
+    "frontend": [
+      "Power BI"
+    ],
+    "backend": [
+      "Python"
+    ],
+    "data": [
+      "SQL"
+    ],
+    "deploy": [
+      "Portfolio case study"
+    ],
+    "features": [
+      "Data cleaning",
+      "Data validation",
+      "Reporting"
+    ],
+    "architecture": [
+      {
+        "from": "Simulated data",
+        "to": "Python & SQL",
+        "via": "transformation"
+      },
+      {
+        "from": "Validated data",
+        "to": "Power BI",
+        "via": "reporting"
+      }
+    ],
+    "image": ehr,
+    "links": [
+      {
+        "label": "GitHub",
+        "href": "https://github.com/sholmes8/ehr-data-migration-project",
+        "type": "github"
+      }
+    ]
+  }
 ];
 
 function LinkIcon({ type }: { type: "demo" | "github" | "case" }) {
@@ -179,7 +312,7 @@ export function Projects() {
           <span className="block text-gradient italic leading-[1.05]">just assignments.</span>
         </>
       }
-      description="Each project below is scoped like a real product — problem, solution, technical stack, and outcome. Projects integrate systems-thinking, operational workflows, analytics, and applied AI alongside production-minded software practices."
+      description="Selected work across full-stack development, software product design, web deployment, data analysis, and mobile applications. Project labels distinguish live work, development, and simulations."
     >
       <div className="space-y-28 md:space-y-36">
         {projects.map((p, i) => (
@@ -204,14 +337,11 @@ export function Projects() {
                   <span className="ml-auto font-mono text-[10px] text-primary/80">main</span>
                 </div>
                 <div className="absolute inset-0 bg-gradient-to-tr from-primary/10 via-transparent to-accent/10 opacity-60 mix-blend-overlay z-10" />
-                <img
-                  src={p.image}
-                  alt={p.title}
-                  loading="lazy"
-                  width={1280}
-                  height={832}
-                  className="w-full h-auto pt-8 transition-transform duration-700 group-hover:scale-[1.02]"
-                />
+                {p.image ? (
+                  <img src={p.image} alt={`${p.title} illustration`} loading="lazy" width={1280} height={832} className="w-full h-auto pt-8 transition-transform duration-700 group-hover:scale-[1.02]" />
+                ) : (
+                  <div className="min-h-64 flex flex-col justify-center px-8 pt-16 pb-12 bg-gradient-to-br from-card to-background"><span className="font-mono text-xs text-primary uppercase tracking-widest">Selected work</span><span className="font-display text-4xl mt-4">{p.title}</span><span className="text-muted-foreground mt-3">{p.summary}</span></div>
+                )}
                 <div className="absolute top-12 left-4 z-20 glass rounded-full px-3 py-1 text-[10px] font-mono uppercase tracking-wider text-foreground/80">
                   {p.tag}
                 </div>
@@ -251,7 +381,7 @@ export function Projects() {
 
             {/* RIGHT — Narrative + Stack breakdown */}
             <div className={`lg:col-span-5 ${i % 2 === 1 ? "lg:order-1" : ""}`}>
-              <div className="font-mono text-xs text-primary mb-3">CASE STUDY — {p.index} / 04</div>
+              <div className="font-mono text-xs text-primary mb-3">CASE STUDY — {p.index} / {String(projects.length).padStart(2, "0")}</div>
               <h3 className="font-display text-4xl md:text-5xl leading-[1.05] mb-4">{p.title}</h3>
               <p className="text-muted-foreground leading-relaxed mb-6">{p.summary}</p>
 
