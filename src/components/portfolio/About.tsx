@@ -135,6 +135,24 @@ export function About() {
           </motion.div>
         </div>
 
+        <div id="leadership" className="rounded-3xl border border-border bg-card/40 p-6">
+          <h3 className="font-display text-2xl mb-2">Leadership &amp; Community Engagement</h3>
+          <p className="text-sm text-muted-foreground mb-6">Mentorship, STEM education, athletics, and team development.</p>
+          <div className="grid gap-4 sm:grid-cols-2">
+            {[
+              { role: "President · Women in STEM", org: "Florida A&M University", detail: "Led mentorship, professional development, and STEM engagement initiatives for an organization of 50+ members." },
+              { role: "FAMU Cheerleading", org: "Florida A&M University", detail: "University involvement in collegiate athletics and team collaboration." },
+              { role: "Builders Club Instructor", org: "Solvers Problems", detail: "Led hands-on STEM activities for elementary students, fostering teamwork and creative problem-solving." },
+              { role: "Assistant Coach", org: "Tallahassee Super Squad Cheer", detail: "Mentored student-athletes, promoting teamwork, discipline, leadership, and community engagement." },
+            ].map((entry) => (
+              <div key={entry.role} className="rounded-2xl border border-border/40 bg-background/20 p-5">
+                <h4 className="font-display text-lg">{entry.role}</h4>
+                <p className="text-xs text-primary mt-1">{entry.org}</p>
+                <p className="text-sm text-muted-foreground mt-3">{entry.detail}</p>
+              </div>
+            ))}
+          </div>
+        </div>
         {/* SECTION 3: Areas of Focus — Compact Grid */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
