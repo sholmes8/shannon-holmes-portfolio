@@ -82,7 +82,7 @@ export function Nav() {
 
           <div className="flex items-center gap-2">
             <a
-              href="https://github.com"
+              href="https://github.com/sholmes8"
               target="_blank"
               rel="noreferrer"
               aria-label="GitHub"

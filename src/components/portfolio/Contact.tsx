@@ -1,20 +1,14 @@
 import { motion } from "motion/react";
-import { useState } from "react";
 import { ArrowUpRight, Mail, Github, Linkedin, FileText, MapPin } from "lucide-react";
 import { Section } from "./Section";
-import { toast } from "sonner";
 
 export function Contact() {
-  const [sending, setSending] = useState(false);
-
   const onSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    setSending(true);
-    setTimeout(() => {
-      setSending(false);
-      toast.success("Message sent — I'll get back to you within 24 hours.");
-      (e.target as HTMLFormElement).reset();
-    }, 900);
+    const data = new FormData(e.currentTarget);
+    const subject = `Portfolio inquiry: ${String(data.get("company") || "Career opportunity")}`;
+    const body = `Name: ${data.get("name")}\nEmail: ${data.get("email")}\nCompany / Role: ${data.get("company")}\n\n${data.get("message")}`;
+    window.location.href = `mailto:shannonmaholmes@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
   };
 
   return (
@@ -22,7 +16,7 @@ export function Contact() {
       id="connect"
       eyebrow="Connect"
       title={<>Let's build <span className="text-gradient italic">meaningful systems.</span></>}
-      description="Open to software development, data analytics, AI systems, and graduate-level opportunities. Reach out for technical collaboration, product roles, or project discussions."
+      description="Connect for professional networking, technical collaboration, and aligned career inquiries."
     >
       <div className="grid lg:grid-cols-5 gap-8">
         <motion.form
@@ -42,7 +36,7 @@ export function Contact() {
             </div>
             <div className="font-mono text-[10px] text-muted-foreground hidden sm:flex items-center gap-2">
               <span className="h-1.5 w-1.5 rounded-full bg-primary animate-pulse" />
-              channel: open
+              professional inquiries
             </div>
           </div>
 
@@ -73,7 +67,7 @@ export function Contact() {
               <input
                 name="company"
                 type="text"
-                placeholder="Acme · Software / Data / AI role"
+                placeholder="Organization or area of interest"
                 className="mt-2 w-full bg-transparent border-b border-border focus:border-primary outline-none py-3 text-foreground placeholder:text-muted-foreground/50 transition-colors"
               />
             </div>
@@ -85,21 +79,21 @@ export function Contact() {
                 required
                 name="message"
                 rows={5}
-                placeholder="Tell me about the role, team, project, or opportunity…"
+                placeholder="Tell me about your inquiry or project…"
                 className="mt-2 w-full bg-transparent border-b border-border focus:border-primary outline-none py-3 text-foreground placeholder:text-muted-foreground/50 transition-colors resize-none"
               />
             </div>
 
             <div className="flex items-center justify-between pt-2">
               <p className="font-mono text-[10px] text-muted-foreground">
-                Encrypted in transit · no third-party tracking
+                Opens your email application
               </p>
               <button
                 type="submit"
-                disabled={sending}
+                
                 className="group inline-flex items-center gap-2 rounded-full bg-primary text-primary-foreground px-6 py-3 text-sm font-medium hover:shadow-amber transition-all disabled:opacity-60"
               >
-                {sending ? "Sending…" : "Send Message"}
+                Open Email
                 <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               </button>
             </div>
@@ -115,20 +109,20 @@ export function Contact() {
         >
           <div className="glass rounded-2xl p-6">
             <div className="font-mono text-[11px] uppercase tracking-wider text-primary mb-3">
-              Status
+              Professional Focus
             </div>
             <p className="text-foreground/85 text-sm leading-relaxed">
               <span className="inline-block h-2 w-2 rounded-full bg-primary mr-2 animate-pulse" />
-              Open to software development, data analytics, AI systems, and graduate opportunities.
+              Currently a Full Stack Developer Intern at VetsEZ, supporting federal healthcare technology. I welcome professional connections and conversations aligned with my interests.
             </p>
             <div className="mt-4 grid grid-cols-2 gap-2 font-mono text-[10px]">
               <div className="rounded-md border border-border/50 bg-background/30 px-3 py-2">
-                <div className="text-muted-foreground">availability</div>
-                <div className="text-primary">2 weeks notice</div>
+                <div className="text-muted-foreground">inquiries</div>
+                <div className="text-primary">By conversation</div>
               </div>
               <div className="rounded-md border border-border/50 bg-background/30 px-3 py-2">
                 <div className="text-muted-foreground">response</div>
-                <div className="text-primary">&lt; 24 hrs</div>
+                <div className="text-primary">Email or LinkedIn</div>
               </div>
             </div>
           </div>
@@ -136,7 +130,7 @@ export function Contact() {
           <div className="glass rounded-2xl p-2">
             {[
               { icon: Mail, label: "Email", value: "shannonmaholmes@gmail.com", href: "mailto:shannonmaholmes@gmail.com" },
-              { icon: Linkedin, label: "LinkedIn", value: "linkedin.com/in/shannon-holmes", href: "https://linkedin.com/in/shannon-holmes-" },
+              { icon: Linkedin, label: "LinkedIn", value: "linkedin.com/in/shannon-holmes-", href: "https://linkedin.com/in/shannon-holmes-" },
               { icon: Github, label: "GitHub", value: "@sholmes8", href: "https://github.com/sholmes8" },
               { icon: FileText, label: "Resume", value: "Download PDF", href: "/ShannonHolmes-Resume.pdf" },
             ].map((c) => (
@@ -168,8 +162,8 @@ export function Contact() {
               <MapPin className="h-3.5 w-3.5" /> Based
             </div>
             <p className="text-foreground/80 text-sm">
-              United States · Eastern Time<br />
-              Remote-first · open to hybrid
+              Charlotte, NC · relocation confirmed<br />
+              Eastern Time
             </p>
           </div>
         </motion.div>

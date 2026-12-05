@@ -1,6 +1,6 @@
 import { motion } from "motion/react";
 import { useState } from "react";
-import { Award, Cpu, Download, FileText, GraduationCap, GitBranch, LineChart, Workflow, X } from "lucide-react";
+import { Cpu, Download, FileText, GraduationCap, GitBranch, LineChart, Workflow, X } from "lucide-react";
 import { Section } from "./Section";
 
 const focusAreas = [
@@ -12,20 +12,21 @@ const focusAreas = [
 
 const education = {
   degree: "B.S. Computer Information Systems",
-  school: "Florida A&M University",
+  school: "Florida A&M University · May 2025",
   focus: ["Software Development", "Data Analytics", "Information Systems", "Workflow Systems"],
 };
 
 const certifications = [
-  "Google Data Analytics Professional Certificate",
+  "IBM Introduction to Data Analytics (completed)",
 ];
 
 const skillsByCategory = {
-  Languages: ["JavaScript", "TypeScript", "Python", "Java", "SQL"],
+  Languages: ["Java", "Python", "JavaScript", "SQL", "C#", "C++", "Kotlin", "HTML/CSS"],
   Frontend: ["HTML", "CSS", "React", "Vite", "Tailwind", "Figma", "Responsive UI"],
   Backend: ["Node.js", "Express", "REST APIs", "Firebase", "SaaS Integrations"],
   Data: ["Excel", "MySQL", "PostgreSQL", "Tableau", "Power BI", "Data Visualization"],
-  "AI & Deployment": ["OpenAI API", "Git", "GitHub", "Vercel", "Render", "Cloudflare", "Workflow Automation"],
+  "AI & Deployment": ["OpenAI API", "Git", "GitHub", "Vercel", "Cloudflare"],
+  "Engineering & IT": ["Jira", "Postman", "Jenkins", "VS Code", "ServiceNow", "Android Studio", "Software QA", "Test Execution", "Defect Analysis", "Debugging", "Agile/Scrum", "SDLC"],
 };
 
 export function About() {
@@ -36,8 +37,7 @@ export function About() {
       id="about"
       eyebrow="About"
       title={<>A developer with <span className="text-gradient italic">systems thinking.</span></>}
-      description="Computer Information Systems graduate from Florida A&M University focused on full-stack development, AI integration, and workflow systems. My work combines 
-      technical development, systems thinking and user-focused design to create software, dashboards, and operational tools that are intuitive to use, visually thoughtful, and built to solve real business problems."
+      description="Computer Information Systems graduate from Florida A&M University and Full Stack Developer Intern at VetsEZ. My background spans software testing, application development, IT support, data validation, and business process improvement. I combine engineering practices and user-focused design to create reliable, practical technology."
     >
       <div className="space-y-8">
         {/* SECTION 1: Intro + Actions */}
@@ -76,6 +76,7 @@ export function About() {
             <div className="mb-8">
               <div className="font-display text-lg mb-1">{education.degree}</div>
               <div className="text-sm text-muted-foreground mb-3">{education.school}</div>
+              <p className="text-sm text-muted-foreground mb-3">University involvement: FAMU Cheerleading</p>
               <div className="flex flex-wrap gap-2">
                 {education.focus.map((focus) => (
                   <span
@@ -134,6 +135,24 @@ export function About() {
           </motion.div>
         </div>
 
+        <div id="leadership" className="rounded-3xl border border-border bg-card/40 p-6">
+          <h3 className="font-display text-2xl mb-2">Leadership &amp; Community Engagement</h3>
+          <p className="text-sm text-muted-foreground mb-6">Mentorship, STEM education, athletics, and team development.</p>
+          <div className="grid gap-4 sm:grid-cols-2">
+            {[
+              { role: "President · Women in STEM", org: "Florida A&M University", detail: "Led mentorship, professional development, and STEM engagement initiatives for an organization of 50+ members." },
+              { role: "FAMU Cheerleading", org: "Florida A&M University", detail: "University involvement in collegiate athletics and team collaboration." },
+              { role: "Builders Club Instructor", org: "Solvers Problems", detail: "Led hands-on STEM activities for elementary students, fostering teamwork and creative problem-solving." },
+              { role: "Assistant Coach", org: "Tallahassee Super Squad Cheer", detail: "Mentored student-athletes, promoting teamwork, discipline, leadership, and community engagement." },
+            ].map((entry) => (
+              <div key={entry.role} className="rounded-2xl border border-border/40 bg-background/20 p-5">
+                <h4 className="font-display text-lg">{entry.role}</h4>
+                <p className="text-xs text-primary mt-1">{entry.org}</p>
+                <p className="text-sm text-muted-foreground mt-3">{entry.detail}</p>
+              </div>
+            ))}
+          </div>
+        </div>
         {/* SECTION 3: Areas of Focus — Compact Grid */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -190,7 +209,7 @@ export function About() {
             <div className="font-mono text-xs text-primary mb-2">public/ShannonHolmes-Resume.pdf · preview</div>
             <h3 className="font-display text-4xl mb-1">Shannon Holmes</h3>
             <p className="text-sm text-muted-foreground mb-6">
-              Software Engineer · Full-Stack Developer · hello@shannonholmes.dev
+              Software Development · Software Quality · Data Analytics
             </p>
 
             <div className="space-y-6 text-sm">
@@ -199,7 +218,7 @@ export function About() {
                   Summary
                 </div>
                 <p className="text-foreground/80 leading-relaxed">
-                  CIS graduate building full-stack, AI-integrated, and workflow-driven software. Operational depth from regulated enterprise environments; product taste shaped by modern SaaS aesthetics.
+                  CIS graduate experienced in federal healthcare software testing, full-stack development, IT support, data analysis, and business process improvement in Agile environments.
                 </p>
               </div>
 
@@ -208,7 +227,7 @@ export function About() {
                   Education
                 </div>
                 <div className="font-display text-xl">{education.degree}</div>
-                <div className="text-xs text-muted-foreground">{education.school} · 2020 — 2024</div>
+                <div className="text-xs text-muted-foreground">{education.school}</div>
               </div>
 
               <div>
@@ -232,7 +251,7 @@ export function About() {
               </div>
 
               <a
-                href="/resume.pdf"
+                href="/ShannonHolmes-Resume.pdf"
                 download
                 className="mt-8 inline-flex items-center gap-2 rounded-full bg-primary text-primary-foreground px-5 py-3 text-sm font-medium hover:shadow-amber transition-all"
               >

@@ -11,7 +11,7 @@ export function Hero() {
         alt=""
         width={1920}
         height={1280}
-        className="absolute inset-0 h-full w-full object-cover opacity-60"
+        className="portfolio-hero-image absolute inset-0 h-full w-full object-cover opacity-60"
       />
       <div className="absolute inset-0 grid-bg opacity-50" />
       <div className="absolute inset-0 warm-glow" />
@@ -26,10 +26,10 @@ export function Hero() {
       >
         <div className="flex items-center gap-2 text-xs font-mono text-muted-foreground mb-3">
           <span className="h-2 w-2 rounded-full bg-primary" />
-          status: shipping
+          current role
         </div>
-        <div className="font-display text-2xl text-gradient">AI Systems</div>
-        <div className="text-xs text-muted-foreground mt-1">resume optimization · live</div>
+        <div className="font-display text-2xl text-gradient">VetsEZ</div>
+        <div className="text-xs text-muted-foreground mt-1">Full Stack Developer Intern</div>
       </motion.div>
 
       <motion.div
@@ -43,8 +43,8 @@ export function Hero() {
         <pre className="font-mono text-xs leading-relaxed text-foreground/80">
 {`const engineer = {
   focus: ["full-stack",
-    "AI", "workflow"],
-  status: "associate-ready"
+    "software quality", "data"],
+  status: "building & learning"
 }`}
         </pre>
       </motion.div>
@@ -58,7 +58,7 @@ export function Hero() {
         >
           <div className="inline-flex items-center gap-2 rounded-full border border-border bg-card/40 backdrop-blur px-4 py-1.5 text-xs font-mono text-muted-foreground mb-8">
             <span className="h-1.5 w-1.5 rounded-full bg-primary animate-pulse" />
-            Available for Software Development, Systems, & Data Roles · 2026
+            Personal Portfolio · Technology &amp; Innovation
           </div>
 
           <h1 className="font-display text-6xl md:text-8xl lg:text-9xl leading-[0.95] tracking-tight mb-6">
@@ -68,19 +68,15 @@ export function Hero() {
           </h1>
 
           <div className="font-mono text-sm md:text-base text-muted-foreground mb-8 tracking-wide">
-            Software Developer &nbsp;/&nbsp; Systems Builder &nbsp;/&nbsp; Data Analytics
+            Software Development &nbsp;/&nbsp; Systems &nbsp;/&nbsp; Data Analytics
           </div>
 
           <p className="text-lg md:text-xl text-foreground/80 leading-relaxed max-w-2xl mb-8">
-            Software developer and systems-focused builder creating modern digital experiences and data-driven solutions through full-stack applications,
-            workflow systems, analytics,  and applied AI.
-            Focused on building structured, scalable software designed around real-world operations and user needs.
-            React &amp; Node on the frontend, Python &amp; SQL behind the data, deployed
-            on modern edge infrastructure.
+            Bridging technology, design, and analytical thinking to build reliable software, intelligent systems, and meaningful digital experiences.
           </p>
 
           <div className="flex flex-wrap gap-2 mb-10 font-mono text-[11px] text-muted-foreground">
-            {["React", "JavaScript", "Node.js", "SQL", "Python", "Power BI", "Excel", "GitHub", "System Documentation"].map((t) => (
+            {["Java", "Python", "JavaScript", "React", "Node.js", "SQL", "Jira", "GitHub", "Postman", "Power BI"].map((t) => (
               <span key={t} className="rounded-full border border-border bg-card/40 px-3 py-1">
                 {t}
               </span>

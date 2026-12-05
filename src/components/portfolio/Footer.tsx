@@ -1,10 +1,10 @@
 import { Github, Linkedin, Mail, FileText } from "lucide-react";
 
 const socials = [
-  { href: "https://github.com", icon: Github, label: "GitHub" },
-  { href: "https://linkedin.com", icon: Linkedin, label: "LinkedIn" },
-  { href: "#", icon: FileText, label: "Resume" },
-  { href: "mailto:hello@shannonholmes.dev", icon: Mail, label: "Email" },
+  { href: "https://github.com/sholmes8", icon: Github, label: "GitHub" },
+  { href: "https://linkedin.com/in/shannon-holmes-", icon: Linkedin, label: "LinkedIn" },
+  { href: "/ShannonHolmes-Resume.pdf", icon: FileText, label: "Resume" },
+  { href: "mailto:shannonmaholmes@gmail.com", icon: Mail, label: "Email" },
 ];
 
 export function Footer() {
