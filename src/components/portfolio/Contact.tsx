@@ -16,7 +16,7 @@ export function Contact() {
       id="connect"
       eyebrow="Connect"
       title={<>Let's build <span className="text-gradient italic">meaningful systems.</span></>}
-      description="Open to software development, software quality, IT, data analytics, and technology operations opportunities. Reach out to discuss roles or technical collaboration."
+      description="Connect for professional networking, technical collaboration, and aligned career inquiries."
     >
       <div className="grid lg:grid-cols-5 gap-8">
         <motion.form
@@ -36,7 +36,7 @@ export function Contact() {
             </div>
             <div className="font-mono text-[10px] text-muted-foreground hidden sm:flex items-center gap-2">
               <span className="h-1.5 w-1.5 rounded-full bg-primary animate-pulse" />
-              channel: open
+              professional inquiries
             </div>
           </div>
 
@@ -67,7 +67,7 @@ export function Contact() {
               <input
                 name="company"
                 type="text"
-                placeholder="Acme · Software / Data / AI role"
+                placeholder="Organization or area of interest"
                 className="mt-2 w-full bg-transparent border-b border-border focus:border-primary outline-none py-3 text-foreground placeholder:text-muted-foreground/50 transition-colors"
               />
             </div>
@@ -79,7 +79,7 @@ export function Contact() {
                 required
                 name="message"
                 rows={5}
-                placeholder="Tell me about the role, team, project, or opportunity…"
+                placeholder="Tell me about your inquiry or project…"
                 className="mt-2 w-full bg-transparent border-b border-border focus:border-primary outline-none py-3 text-foreground placeholder:text-muted-foreground/50 transition-colors resize-none"
               />
             </div>
@@ -109,16 +109,16 @@ export function Contact() {
         >
           <div className="glass rounded-2xl p-6">
             <div className="font-mono text-[11px] uppercase tracking-wider text-primary mb-3">
-              Status
+              Professional Focus
             </div>
             <p className="text-foreground/85 text-sm leading-relaxed">
-              <span className="inline-block h-2 w-2 rounded-full bg-primary mr-2 animate-pulse" />
-              Open to software development, software quality, IT, data analytics, and technology operations opportunities.
+              <span className="inline-block h-2 w-2 rounded-full bg-primary mr-2" />
+              Currently a Full Stack Developer Intern at VetsEZ, supporting federal healthcare technology. I welcome professional connections and conversations aligned with my interests.
             </p>
             <div className="mt-4 grid grid-cols-2 gap-2 font-mono text-[10px]">
               <div className="rounded-md border border-border/50 bg-background/30 px-3 py-2">
-                <div className="text-muted-foreground">availability</div>
-                <div className="text-primary">Open to discuss</div>
+                <div className="text-muted-foreground">inquiries</div>
+                <div className="text-primary">By conversation</div>
               </div>
               <div className="rounded-md border border-border/50 bg-background/30 px-3 py-2">
                 <div className="text-muted-foreground">response</div>
@@ -162,8 +162,8 @@ export function Contact() {
               <MapPin className="h-3.5 w-3.5" /> Based
             </div>
             <p className="text-foreground/80 text-sm">
-              Charlotte, NC · relocation confirmed<br />
-              Open to on-site, hybrid, and remote roles
+              Charlotte, NC · planned relocation<br />
+              Eastern Time
             </p>
           </div>
         </motion.div>
