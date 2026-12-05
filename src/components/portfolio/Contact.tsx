@@ -112,7 +112,7 @@ export function Contact() {
               Professional Focus
             </div>
             <p className="text-foreground/85 text-sm leading-relaxed">
-              <span className="inline-block h-2 w-2 rounded-full bg-primary mr-2" />
+              <span className="inline-block h-2 w-2 rounded-full bg-primary mr-2 animate-pulse" />
               Currently a Full Stack Developer Intern at VetsEZ, supporting federal healthcare technology. I welcome professional connections and conversations aligned with my interests.
             </p>
             <div className="mt-4 grid grid-cols-2 gap-2 font-mono text-[10px]">
@@ -162,7 +162,7 @@ export function Contact() {
               <MapPin className="h-3.5 w-3.5" /> Based
             </div>
             <p className="text-foreground/80 text-sm">
-              Charlotte, NC · planned relocation<br />
+              Charlotte, NC · relocation confirmed<br />
               Eastern Time
             </p>
           </div>
