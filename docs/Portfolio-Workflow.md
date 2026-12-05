@@ -9,10 +9,11 @@
 - Hosting: Cloudflare Workers
 - Stack: React, TypeScript, TanStack Start, Vite, Tailwind CSS
 - Production source branch: `main`
-- Current draft branch: `recruiter-portfolio-refresh`
+- Content-refresh branch: `recruiter-portfolio-refresh`
+- Proposed editorial branch: `editorial-luxury-resume-reveal` (verify it exists locally before assuming it has been created)
 - Draft pull request: https://github.com/sholmes8/shannon-holmes-portfolio/pull/3
 
-Design rule: retain the existing layout, fonts, animations, images and navigation. Change only the visual color palette to black, white and silver; update professional content separately. Keep career inquiries discreet in Contact. Describe VetsEZ as the employer supporting federal healthcare technology.
+Design rule: preserve the original design on `main` and the monochrome/content refresh on `recruiter-portfolio-refresh`. The separate editorial branch is for the newly proposed newspaper-inspired design. See `DESIGN-BRIEF.md` and `EDITORIAL-DESIGN-BRIEF.md`. Keep career inquiries discreet in Contact. Describe VetsEZ as the employer supporting federal healthcare technology for the U.S. Department of Veterans Affairs.
 
 ## 1. Clone the project (one-time setup)
 
@@ -71,20 +72,43 @@ git switch -c portfolio-next-update
 
 ## 5. Install dependencies and preview locally
 
-Check that Node.js and npm are installed:
+This repository uses Bun (`bun.lock`). A previous `npm install` failed because a newer TanStack React Start version required Vite 8 while the project selected Vite 7. Do not use `--force`, delete the lockfile, or upgrade dependencies simply to work around the conflict.
 
 ```powershell
-node -v
-npm -v
+node --version
+bun --version
 ```
 
-Use the repository's lockfile/package manager. For an npm project with a package-lock.json file, use `npm ci`. If there is no lockfile and npm is the intended package manager, use `npm install`. Do not intentionally upgrade dependencies during a content or color update.
+If Bun is not installed, run `npm install -g bun` and reopen the terminal. Then install the locked dependencies and start the local preview:
 
 ```powershell
-npm run dev
+bun install --frozen-lockfile
+bun run dev
 ```
 
-Open the local URL printed in the terminal. This is a private local preview; the live Cloudflare site is unchanged. Press Ctrl+C to stop the development server.
+Open the local URL printed in the terminal. Press Ctrl+C to stop the server. If installation or the dev server fails, record the error and stop before modifying dependencies. Do not assume installation succeeded until you see the output.
+
+### Create the editorial branch without losing existing work
+
+First save files in VS Code and review your current branch and changes:
+
+```powershell
+git branch --show-current
+git status --short
+git diff --stat
+git diff
+```
+
+If you have intended changes on `recruiter-portfolio-refresh`, review and stage only those files, then commit them there. Check for staged changes with `git diff --cached`. Do not blindly stage all files or discard anything. If the current branch is unexpected or a pull reports divergence, stop and resolve it before continuing.
+
+Once the refresh branch is clean, create the editorial branch from its current commit:
+
+```powershell
+git switch recruiter-portfolio-refresh
+git switch -c editorial-luxury-resume-reveal
+```
+
+If the editorial branch already exists, use `git switch editorial-luxury-resume-reveal` instead. Confirm the branch before editing. Keep `main` untouched. A remote push may trigger CI or preview deployment; verify Cloudflare's branch settings before pushing.
 
 ## 6. Know which files to edit
 
@@ -106,8 +130,8 @@ Open the local URL printed in the terminal. This is a private local preview; the
 
 ## 7. Test before committing
 
-- [ ] Original design is preserved; only requested colors changed.
-- [ ] Black, white and silver palette is readable on desktop and mobile.
+- [ ] Changes match the approved design brief for the current branch. Original design remains available in its own branch.
+- [ ] Palette and text contrast are readable on desktop and mobile. Editorial branch uses restrained glossy gold on a black-and-white paper foundation.
 - [ ] Current role, employment dates, education, certifications and skills are correct.
 - [ ] Project descriptions accurately reflect implemented versus planned functionality.
 - [ ] Latest resume PDF opens and downloads from every resume button.
@@ -116,12 +140,12 @@ Open the local URL printed in the terminal. This is a private local preview; the
 - [ ] Production build succeeds.
 
 ```powershell
-npm run build
+bun run build
 git status
 git diff
 ```
 
-Run `npm run lint` as an additional check. Resolve errors before publishing; review warnings rather than assuming all are new.
+Run `bun run lint` as an additional check. Resolve errors before publishing; review warnings rather than assuming all are new.
 
 ## 8. Save approved changes to GitHub
 
@@ -149,6 +173,6 @@ Do not run a guessed `wrangler deploy` command, delete an existing Worker, force
 
 Use Cloudflare Registrar to check availability and price. Attach the purchased domain to the existing production Worker through its custom domain settings. Verify HTTPS and the new URL before updating the resume, LinkedIn or GitHub. Keep the existing workers.dev URL working for previously submitted applications. Domain availability, cost and production configuration must be checked separately.
 
-## Current checkpoint — December 4, 2026
+## Current checkpoint — December 2026
 
-The repository has been cloned into Downloads. `git status` reported main up to date with origin/main and a clean working tree. The remote draft branch is present. The next action is section 4, then local preview. The draft has not been merged, build-tested or deployed, and the final resume PDF still needs replacement.
+The repository was cloned into Downloads and the content-refresh branch exists remotely. The original draft includes professional content and monochrome styling updates; subsequent local edits, if any, have not been inspected. A previous npm dependency installation failed, so Bun is the preferred package manager. The editorial design direction has been proposed, including glossy gold “WHO IS” lettering, and is to be developed on a separate branch. Confirm the local branch and worktree before continuing. No editorial implementation, successful production build, final resume replacement, custom-domain configuration, or production deployment is assumed complete.
