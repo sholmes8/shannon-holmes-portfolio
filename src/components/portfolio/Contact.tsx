@@ -25,7 +25,7 @@ export function Contact() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
-          className="lg:col-span-3 glass-strong rounded-2xl p-8 shadow-card"
+          className="lg:col-span-3 glass-strong lux-panel rounded-2xl p-8 shadow-card"
         >
           <div className="flex items-center justify-between mb-6 pb-5 border-b border-border/40">
             <div>
@@ -107,7 +107,7 @@ export function Contact() {
           transition={{ duration: 0.6, delay: 0.1 }}
           className="lg:col-span-2 space-y-4"
         >
-          <div className="glass rounded-2xl p-6">
+          <div className="glass lux-panel rounded-2xl p-6">
             <div className="font-mono text-[11px] uppercase tracking-wider text-primary mb-3">
               Professional Focus
             </div>
@@ -127,7 +127,7 @@ export function Contact() {
             </div>
           </div>
 
-          <div className="glass rounded-2xl p-2">
+          <div className="glass lux-panel rounded-2xl p-2">
             {[
               { icon: Mail, label: "Email", value: "shannonmaholmes@gmail.com", href: "mailto:shannonmaholmes@gmail.com" },
               { icon: Linkedin, label: "LinkedIn", value: "linkedin.com/in/shannon-holmes-", href: "https://linkedin.com/in/shannon-holmes-" },
@@ -157,7 +157,7 @@ export function Contact() {
             ))}
           </div>
 
-          <div className="glass rounded-2xl p-6">
+          <div className="glass lux-panel rounded-2xl p-6">
             <div className="font-mono text-[11px] uppercase tracking-wider text-primary mb-3 flex items-center gap-2">
               <MapPin className="h-3.5 w-3.5" /> Based
             </div>

@@ -4,8 +4,8 @@ Track completed and proposed portfolio changes separately. Dates are conversatio
 
 ## Unreleased — Editorial Luxury Resume Reveal
 
-**Branch:** `editorial-luxury-resume-reveal` (proposed; verify local/remote creation)  
-**Status:** Planning / documentation prepared; source implementation and release unverified.
+**Branch:** `editorial-luxury-resume-reveal` (local branch confirmed)
+**Status:** Phases 1 and 2 implemented locally; release and deployment remain unverified.
 
 ### Design decisions
 
@@ -25,14 +25,21 @@ Track completed and proposed portfolio changes separately. Dates are conversatio
 - `IMPLEMENTATION-PLAN.md`: phased delivery and acceptance checks.
 - `CHANGELOG.md`: milestone record.
 
+### Phase 1–2 implementation — 2026-12-05
+
+- Established paper, ink, graphite, silver and restrained gold design tokens; added editorial rules, a subtle paper surface, metallic headline styling with a forced-colors fallback, accessible focus treatment, reusable buttons/links and reduced-motion handling.
+- Rebuilt the cover with the “WHO IS SHANNON HOLMES?” headline, Professional Edition masthead, volume/issue, a dynamically rendered US Eastern date, the approved introduction, verified role/education details, technical interests and working résumé/project/social links.
+- Added a clearly labeled portrait placeholder; no personal photograph was fabricated.
+- Refined desktop and mobile navigation while retaining existing section anchors.
+- `bun run build` succeeds. The repository lint still reports 6,223 errors and 6 warnings, primarily existing formatting/line-ending diagnostics; targeted ESLint for the modified Hero and Nav components passes.
+- Browser checks at 1440px, 768px and 375px found no horizontal overflow. The mobile menu and About anchor work; the résumé URL returns HTTP 200 with `application/pdf`.
+- No commit, push or deployment was performed. Remaining portfolio sections have not been redesigned.
+
 ### Pending
 
-- Confirm local branch and preserve any uncommitted work.
-- Confirm documentation copied and committed.
-- Verify locked dependency install and local preview.
-- Implement and approve editorial design; obtain approved photography.
-- Verify final resume PDF and links; build, test and review.
-- Confirm Cloudflare settings and chosen domain; publish only after approval.
+- Obtain and approve a real portrait before replacing the placeholder.
+- Await approval before redesigning the remaining portfolio sections.
+- Complete final review, resolve or classify existing lint diagnostics, and verify Cloudflare settings before any release.
 
 ## Unreleased — Recruiter Portfolio Refresh (December 2026)
 
