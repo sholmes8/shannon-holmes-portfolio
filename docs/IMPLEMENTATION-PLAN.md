@@ -1,101 +1,38 @@
-# Editorial Portfolio — Implementation Plan
+# Final Approved Implementation — Local Verification Plan
 
-**Target branch:** `editorial-luxury-resume-reveal`  
-**Base:** saved `recruiter-portfolio-refresh` commit  
-**Production:** leave `main` and the existing Worker unchanged until release approval.
+**Branch:** `editorial-luxury-resume-reveal`\
+**Source of truth:** `docs/Shannon_Holmes_Final_Portfolio_Seamless_Gold.html`\
+**Release state:** Local implementation only; do not commit, push, merge, or deploy without approval.
 
-## Phase 0 — Protect the current work and set up documentation
+## Implementation scope
 
-- [ ] Save open files in VS Code; stop local dev server if necessary.
-- [ ] Run `git branch --show-current`, `git status --short`, `git diff --stat` and review relevant diffs.
-- [ ] Commit intended local changes to the recruiter-refresh branch before creating the new branch. Stage specific reviewed files only. Do not discard or force-reset.
-- [ ] Verify clean working tree; create `editorial-luxury-resume-reveal` from the saved refresh branch (or switch to it if it already exists).
-- [ ] Add the five Markdown files under `docs/`; preserve any earlier local documentation in a backup outside the repository.
-- [ ] Review docs for private data, stage the five named files and commit separately.
-- [ ] Verify Cloudflare's Git deployment/preview settings before any remote push; don't merge or deploy.
+- Integrate the approved eight-section editorial layout into the existing TanStack Start homepage and keep its existing route.
+- Extract the embedded liquid-gold wordmark, matching `SH` monogram, two personal photographs, and approved CSS into local assets/styles.
+- Implement responsive navigation, the reduced-motion-aware opening screen and Skip Intro, reveal/read-progress effects, text-only snapshot, profile/story/education, six project filters and feature dialogs, eight-entry horizontal experience timeline, technical index, Beyond the Code, and the two-column correspondence section.
+- Preview and download the existing public résumé PDF without adding a résumé navigation tab.
+- Preserve functional anchors and outbound links; retain a validated `mailto:` fallback with clear non-delivery status.
+- Update the final design brief, this plan, and the changelog.
 
-## Phase 1 — Local baseline and design tokens
+## Local quality checks
 
-**Files:** `src/styles.css` (primary); inspect other styles before altering them.
+1. Confirm `git branch --show-current` is `editorial-luxury-resume-reveal`; review `git status` and leave the pre-existing generated `src/routeTree.gen.ts` modification untouched.
+2. Run `bun run build` and `bun run lint`. Use focused lint checks on changed source files to separate existing repository issues from newly introduced findings.
+3. Run the app locally with Bun and compare against the approved HTML at desktop, tablet, and mobile widths.
+4. Verify original artwork and photographs, seamless gold blending, opening timing/skip, both cursor states, mobile menu, all anchors, timeline arrows/swipe/keyboard, project filtering/dialogs, actual résumé preview/download, and contact validation/draft fallback.
+5. Check browser console, keyboard/focus behavior, reduced motion, native text caret, and horizontal overflow.
+6. Inspect the final diff and worktree. Record any pre-existing lint/build issues separately.
 
-- [ ] Confirm Bun is available and run `bun install --frozen-lockfile`.
-- [ ] Run `bun run dev` and record the baseline preview at the terminal's local URL.
-- [ ] Confirm current components and exact resume asset path; note pre-existing bugs.
-- [ ] Introduce paper white, ink black, graphite, silver rules and restrained gold tokens; keep compatibility aliases for existing theme variables where needed.
-- [ ] Define the glossy headline gradient, dimensional shadow and high-contrast fallback; do not alter unrelated component positioning yet.
-- [ ] Review typography, contrast, dark/light sections and mobile baseline.
+## Acceptance checklist
 
-**Gate:** palette is readable; no unrelated layout or dependency changes.
+- [ ] Visual proportions, copy, paper texture, colors, artwork, photos, and responsive rules match the approved reference.
+- [ ] The portfolio has exactly the eight approved content areas; education remains separate from experience; no standalone résumé tab or job-seeking announcement is added.
+- [ ] Eight approved professional entries and dates and all six approved project features are present.
+- [ ] Original extracted assets are unmodified; no CSS imitation of the approved gold art.
+- [ ] Both custom cursor styles work where supported; form text fields retain native text cursors.
+- [ ] Reduced motion, keyboard navigation, validation, contact fallback, résumé download, and interactive controls work.
+- [ ] Production build and relevant lint checks pass or existing repository issues are clearly identified.
+- [ ] No commit, push, merge, or deployment is performed before user approval.
 
-## Phase 2 — Build the editorial cover
+## Production requirements after local approval
 
-**Files:** `src/components/portfolio/Hero.tsx`, `Nav.tsx`, `src/styles.css`.
-
-- [ ] Replace job-availability copy with publication-style identity and masthead.
-- [ ] Implement `WHO IS` as glossy 3D gold text, no circle; render name in editorial black type.
-- [ ] Add the edition/date label, introduction, fact strip and obvious resume/work links.
-- [ ] Use an approved portrait or a clearly labeled local placeholder pending supplied photography.
-- [ ] Verify responsive typography, navigation, keyboard focus and reduced motion.
-
-**Gate:** owner approves cover on desktop and mobile before other sections are redesigned.
-
-## Phase 3 — Editorial sections and professional content
-
-| Component | Work |
-| --- | --- |
-| `About.tsx` | Profile, education, certification, skill index and leadership content; use editorial structure |
-| `Projects.tsx` | Feature stories, accurate status labels, actual imagery, verified links |
-| `Experience.tsx` | VetsEZ first, career chronology, verified dates, retain useful timeline interaction |
-| `Vision.tsx` | Concise editorial vision and pull quote |
-| `Contact.tsx` | Networking-focused contact, working email method, no job-seeking banner |
-| `Footer.tsx` | Closing edition and actual social/resume links |
-| `src/routes/index.tsx` | Section composition and descriptive metadata as needed |
-
-If splitting components is useful, keep existing routes/anchors working and document the change. Reuse working functionality instead of rewriting the app.
-
-- [ ] Add photography only after approval; optimize file sizes and alt text.
-- [ ] Validate details against the final approved resume and public project evidence.
-- [ ] Replace `public/ShannonHolmes-Resume.pdf` with the current approved public-safe PDF; verify all download/preview links use it. Do not publish a file containing unwanted personal information.
-- [ ] Review each section and commit approved changes in small, descriptive commits.
-
-## Phase 4 — Quality assurance
-
-```powershell
-bun run build
-bun run lint
-git status
-git diff --stat
-```
-
-- [ ] Confirm build success; review and fix relevant lint errors without blindly reformatting the entire repository.
-- [ ] Check 320–390px phone widths, tablet, desktop and wide desktop; no horizontal overflow.
-- [ ] Check navigation anchors, mobile menu, timeline, resume PDF, mailto/contact, GitHub, LinkedIn and demos.
-- [ ] Verify focus visibility, semantic heading hierarchy, keyboard navigation, contrast and reduced motion.
-- [ ] Confirm no console errors, fake success messages, placeholders or confidential assets on a release candidate.
-- [ ] Verify public portfolio claims and personal details.
-
-**Gate:** owner approves release candidate; all blockers recorded and resolved.
-
-## Phase 5 — Review and publish (only after approval)
-
-- [ ] Verify remote branch, compare changes, and confirm Cloudflare production branch, current Worker name, build/deploy commands and rollback option.
-- [ ] Push the approved draft branch and open a pull request only after checking preview/deployment configuration.
-- [ ] Review diff and CI results; do not assume the older refresh PR can be merged alongside the editorial PR without conflicts or duplication.
-- [ ] Merge only the chosen final design into `main` when authorized and deployment settings are confirmed.
-- [ ] Verify the existing workers.dev URL, production build, resume and contacts.
-- [ ] If a custom domain is purchased, connect it to the verified existing Worker; verify HTTPS and keep the old URL working.
-- [ ] Update resume, LinkedIn and GitHub links only after the custom domain works.
-- [ ] Update changelog with verified release date and deployment details.
-
-## Suggested commit messages
-
-- `docs: document editorial portfolio design and workflow`
-- `style: establish editorial paper and gold design tokens`
-- `feat: introduce editorial profile cover`
-- `feat: refine professional profile and project features`
-- `fix: verify resume and correspondence links`
-- `docs: record verified release and maintenance steps`
-
-## Next action
-
-Confirm the local branch and current working tree, protect any existing edits, and commit the documentation to the new branch. Then begin Phase 1 with `src/styles.css` and a local baseline preview. No production deployment is part of this phase.
+Confirm the current résumé PDF is the approved release document and public-safe; verify current Cloudflare/Worker deployment configuration and preview behavior before any future publication. Direct contact-form delivery is not configured; keep the honest email-draft fallback until it is.

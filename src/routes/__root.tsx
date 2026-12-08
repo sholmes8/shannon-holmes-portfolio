@@ -72,14 +72,21 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Lovable App" },
-      { name: "description", content: "Lovable Generated Project" },
-      { name: "author", content: "Lovable" },
-      { property: "og:title", content: "Lovable App" },
-      { property: "og:description", content: "Lovable Generated Project" },
+      { title: "Shannon Holmes — The Professional Edition" },
+      {
+        name: "description",
+        content:
+          "An exploration of technology, creativity, innovation, and the woman behind the work.",
+      },
+      { name: "author", content: "Shannon Holmes" },
+      { property: "og:title", content: "Shannon Holmes — The Professional Edition" },
+      {
+        property: "og:description",
+        content:
+          "An exploration of technology, creativity, innovation, and the woman behind the work.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
-      { name: "twitter:site", content: "@Lovable" },
     ],
     links: [
       {

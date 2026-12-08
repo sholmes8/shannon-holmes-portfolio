@@ -1,56 +1,41 @@
-# Personal Portfolio — Master Design Brief
+# Shannon Holmes — The Professional Edition
 
-**Project:** Shannon Holmes — Personal Portfolio  
-**Version:** 1.1  
-**Status:** Creative direction approved in principle; implementation and final review pending  
-**Date:** December 2026
+**Status:** Final approved design; implementation is local and pending production QA.\
+**Implementation branch:** `editorial-luxury-resume-reveal`\
+**Approved reference:** `Shannon_Holmes_Final_Portfolio_Seamless_Gold.html`
 
-## 1. Purpose
+## Source of truth
 
-Build a professional personal platform that communicates technical expertise, work experience, creative identity, leadership and entrepreneurship. The portfolio should be useful to recruiters, collaborators and professional contacts without presenting Shannon as actively seeking to leave her current position.
+The approved HTML reference above is authoritative for layout, copy, colors, typography, artwork, photography, responsive behavior, animation, and interaction. It supersedes earlier concepts and conflicting design notes. Implement it within the existing React, TypeScript, TanStack Start, Tailwind CSS, and Motion application; do not embed it as an iframe or redesign it.
 
-## 2. Audience and objectives
+## Approved direction
 
-- Recruiters and technical hiring teams: find experience, skills, evidence of work and the downloadable resume quickly.
-- Engineering peers and collaborators: understand the technical approach and project status.
-- Professional network: discover interests, leadership and long-term vision.
-- Personal brand: express a distinctive identity that can evolve over time.
+- Contemporary luxury newspaper and editorial styling on textured ivory paper, with black Georgia typography, fine rules, and restrained antique gold.
+- Use the exact embedded recessed liquid-gold `SHANNON HOLMES?` artwork and matching `SH` monogram from the reference. Keep artwork as image assets with the reference's neutralizing filter and blending; do not recreate it with CSS gradients or leave image edges/halos.
+- Preserve the original, unretouched personal photographs in the Profile and Story.
+- Keep the opening monogram animation near 2.1 seconds with Skip Intro. Respect reduced motion.
+- Use exactly the reference's refined default pointer and signature `SH` hover cursor on fine-pointer devices. Preserve native text cursors in form fields.
+- Current Role, Education, and Focus Areas are text-only; do not add icons.
 
-## 3. Design evolution and branch boundaries
+## Eight-section structure
 
-| Branch | Design purpose | Status |
-| --- | --- | --- |
-| `main` | Existing production source; preserve original experience | Protected by workflow (do not edit directly) |
-| `recruiter-portfolio-refresh` | Updated professional information and monochrome color treatment; retain the original layout, fonts, motion and section order | Draft; not assumed published |
-| `editorial-luxury-resume-reveal` | New editorial publication-inspired design with black and white, silver-gray rules and subtle dimensional gold | Proposed; confirm local branch before work |
+1. The Cover and Profile
+2. The Story
+3. Education & Credentials
+4. Selected Work
+5. The Experience
+6. Technical Index
+7. Beyond the Code
+8. Let's Connect
 
-The original color-only constraint remains applicable to the recruiter refresh. The editorial branch is a separate design experiment; it may introduce a new cover and editorial layout, but must reuse working functionality and retain accessible professional information. Do not modify the original branches to implement the editorial direction.
+Preserve the reference's copy and section order. Include all eight professional experiences and dates, six filterable project features, an integrated résumé preview/download (no résumé navigation tab), responsive desktop/mobile navigation, horizontal chronology, and two-column contact form/direct contact. The form opens an email draft and must never claim a message was delivered. Retain the statement “Available for thoughtful collaboration and aligned opportunities.”
 
-## 4. Content and information architecture
+## Implementation boundaries
 
-The editorial edition should contain the following content (see the editorial brief for treatment and order): cover, profile, selected works, professional experience, technical index, leadership and community, vision, correspondence and footer. Existing navigation anchors and résumé links should remain usable or receive equivalent navigation.
+- Keep work on `editorial-luxury-resume-reveal`. Leave production, deployment settings, dependency versions, and Cloudflare configuration unchanged.
+- Keep the existing route and native functional anchors/links. Do not edit generated `src/routeTree.gen.ts` by hand.
+- Retain semantic HTML, visible keyboard focus, dialog keyboard behavior, form validation, and reduced-motion behavior.
+- Do not fabricate accomplishments or disclose confidential government information.
+- Do not commit, push, merge, or deploy before approval.
 
-Current employer: VetsEZ, Full Stack Developer Intern, supporting U.S. Department of Veterans Affairs federal healthcare technology. Do not imply direct federal employment. Do not publish internal systems details, client data, government screenshots or private work artifacts.
-
-Education: B.S. Computer Information Systems, Florida A&M University, May 2025. Verify all titles, dates, certifications, accomplishments and skills against the approved resume before launch. Preserve the resume PDF filename unless every corresponding link is deliberately updated.
-
-Projects: STYLZ Career AI, STYLZ Pro, STYLZ Studios, Business Filing Workflow Analysis, STEMSync and EHR Data Migration & Analytics. Distinguish deployed work, product design, academic work and simulations. Use authentic project images and working links; do not fabricate metrics or implementation claims.
-
-Leadership: Women in STEM, STEM education, collegiate cheerleading, coaching and community initiatives. Only publish confirmed roles and dates. No fabricated awards or endorsements.
-
-## 5. Success criteria
-
-- Distinct professional identity with a consistent, restrained luxury aesthetic.
-- Clear experience, projects and technical skills without exaggerated claims.
-- Resume access within the opening screen or navigation; working contact links.
-- Mobile, tablet and desktop readability; keyboard accessibility and reduced-motion support.
-- Existing hosting, public URL and repository remain intact until verified publication.
-- No confidential information or unapproved personal assets published.
-- Successful locked-dependency install, production build and manual review before merging.
-
-## 6. Related documentation
-
-- `EDITORIAL-DESIGN-BRIEF.md`: detailed creative specification and latest headline decision.
-- `IMPLEMENTATION-PLAN.md`: development sequence, acceptance checks and release gates.
-- `Portfolio-Workflow.md`: repeatable Git, Bun and Cloudflare maintenance steps.
-- `CHANGELOG.md`: project history; update after each verified milestone.
+See [EDITORIAL-DESIGN-BRIEF.md](./EDITORIAL-DESIGN-BRIEF.md) for the detailed visual and interaction specification, [IMPLEMENTATION-PLAN.md](./IMPLEMENTATION-PLAN.md) for local verification, and [CHANGELOG.md](./CHANGELOG.md) for implementation status.

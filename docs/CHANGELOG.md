@@ -1,45 +1,35 @@
 # Changelog
 
-Track completed and proposed portfolio changes separately. Dates are conversation/project milestones, not necessarily deployment dates. Only mark a release complete after production verification.
+Track implementation and release separately. A local implementation is not a production release.
 
-## Unreleased — Editorial Luxury Resume Reveal
+## Unreleased — Final approved editorial portfolio
 
-**Branch:** `editorial-luxury-resume-reveal` (local branch confirmed)
-**Status:** Phases 1 and 2 implemented locally; release and deployment remain unverified.
+**Date:** 2026-12-07\
+**Branch:** `editorial-luxury-resume-reveal`\
+**Status:** Implemented and locally verified; awaiting user approval. No commit, push, merge, or deployment.
 
-### Design decisions
+### Approved implementation
 
-- Adopt modern newspaper / luxury editorial / interactive resume direction.
-- Use paper white, black typography, grayscale imagery and subtle silver-gray rules.
-- Emphasize `WHO IS` with glossy dimensional gold letters; explicitly remove the earlier gold-circle concept.
-- Keep the professional name in black editorial typography.
-- Use an edition/date label, professional snapshot, numbered features and restrained editorial motion.
-- Keep career inquiries discreet; avoid advertising job availability.
-- Isolate the editorial work from both production and the existing recruiter refresh.
+- Implemented the eight-section portfolio in the existing React/TanStack Start application, using `Shannon_Holmes_Final_Portfolio_Seamless_Gold.html` as the authoritative source for copy, visual design, artwork, photography, and interactions.
+- Extracted the exact wordmark, matching monogram, two original photographs, and approved CSS into local assets/styles. Kept the gold lettering as supplied artwork rather than recreating it with CSS.
+- Added the reduced-motion-aware opening screen and Skip Intro, responsive navigation, text-only snapshot, profile/story/education, six interactive project filters and feature dialogs, eight-entry horizontal experience timeline, technical index, Beyond the Code, and two-column contact section.
+- Integrated résumé preview/download using the existing PDF, without adding a résumé navigation tab. The contact form validates and opens an email draft; the UI explicitly states that the website has not sent a message.
+- Updated the design brief and implementation plan to match the final approved reference.
 
-### Prepared documentation
+### Local verification — 2026-12-07
 
-- `Portfolio-Workflow.md`: Git, Bun, local testing and safe publication workflow.
-- `DESIGN-BRIEF.md`: master objectives and branch boundaries.
-- `EDITORIAL-DESIGN-BRIEF.md`: detailed revised aesthetic and content requirements.
-- `IMPLEMENTATION-PLAN.md`: phased delivery and acceptance checks.
-- `CHANGELOG.md`: milestone record.
+- `bun run build` passed; `bunx tsc --noEmit` passed.
+- Focused ESLint for the updated portfolio components and routes passes.
+- Browser checks confirmed the intro/skip and focus restoration, both project and résumé dialog Escape behavior, project filter counts (3 software, 1 design, 2 data, 6 total), résumé PDF preview/download URL, contact validation, native text caret, and horizontal timeline keyboard navigation.
+- Checked responsive layouts at 320, 390, 768, and 1440 CSS pixels; no horizontal overflow. The browser reported no console errors during the intro check. The résumé URL returns HTTP 200 with `application/pdf`.
+- Repository-wide `bun run lint` remains unsuccessful: 4,658 errors and 6 warnings, overwhelmingly Prettier/line-ending diagnostics. The focused changed-source lint check passes; see this as a repository issue, not a local release sign-off.
 
-### Phase 1–2 implementation — 2026-12-05
+### Before production
 
-- Established paper, ink, graphite, silver and restrained gold design tokens; added editorial rules, a subtle paper surface, metallic headline styling with a forced-colors fallback, accessible focus treatment, reusable buttons/links and reduced-motion handling.
-- Rebuilt the cover with the “WHO IS SHANNON HOLMES?” headline, Professional Edition masthead, volume/issue, a dynamically rendered US Eastern date, the approved introduction, verified role/education details, technical interests and working résumé/project/social links.
-- Added a clearly labeled portrait placeholder; no personal photograph was fabricated.
-- Refined desktop and mobile navigation while retaining existing section anchors.
-- `bun run build` succeeds. The repository lint still reports 6,223 errors and 6 warnings, primarily existing formatting/line-ending diagnostics; targeted ESLint for the modified Hero and Nav components passes.
-- Browser checks at 1440px, 768px and 375px found no horizontal overflow. The mobile menu and About anchor work; the résumé URL returns HTTP 200 with `application/pdf`.
-- No commit, push or deployment was performed. Remaining portfolio sections have not been redesigned.
-
-### Pending
-
-- Obtain and approve a real portrait before replacing the placeholder.
-- Await approval before redesigning the remaining portfolio sections.
-- Complete final review, resolve or classify existing lint diagnostics, and verify Cloudflare settings before any release.
+- User review and approval of the local implementation.
+- Confirm the existing résumé PDF is the approved, public-safe release document.
+- Direct contact delivery is not configured; retain the honest email-draft fallback until it is.
+- Review current Cloudflare/Worker deployment configuration only after approval. No deployment configuration was changed.
 
 ## Unreleased — Recruiter Portfolio Refresh (December 2026)
 
