@@ -23,7 +23,7 @@ export function Contact({ onOpenResume }: ContactProps) {
       "",
       value("message"),
     ].join("\n");
-    const url = `mailto:ShannonMaHolmes@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    const url = `mailto:contact@shannonholmes.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 
     setStatus(
       "Your email draft is ready to open. Please send it from your email application; this website has not sent a message.",
@@ -123,10 +123,10 @@ export function Contact({ onOpenResume }: ContactProps) {
             </p>
           </div>
           <div className="correspondence-links">
-            <a className="correspondence-link" href="mailto:ShannonMaHolmes@gmail.com">
+            <a className="correspondence-link" href="mailto:contact@shannonholmes.com">
               <span>
                 <span className="label">Email</span>
-                <span className="contact-value">ShannonMaHolmes@gmail.com</span>
+                <span className="contact-value">contact@shannonholmes.com</span>
               </span>
               <span className="arrow" aria-hidden="true">
                 ↗
