@@ -1,356 +1,459 @@
-import { motion } from "motion/react";
-import { ArrowUpRight, Github, ExternalLink, Layers, Server, Database, Cloud } from "lucide-react";
-import { Section } from "./Section";
-import stylz from "@/assets/project-stylz.jpg";
-import filing from "@/assets/project-filing.jpg";
-import ehr from "@/assets/project-ehr.jpg";
-import stemsync from "@/assets/project-stemsync.jpg";
+import { useEffect, useRef, useState } from "react";
+import careerAiImage from "@/assets/project-stylz-career-ai.webp";
+import stylzProImage from "@/assets/project-stylz.jpg";
+import stylzStudiosImage from "@/assets/project-stylz-studios.webp";
+import filingAnalysisImage from "@/assets/project-filing-analysis.webp";
+import stemsyncImage from "@/assets/project-stemsync.jpg";
+import ehrDashboardImage from "@/assets/project-ehr-dashboard.webp";
 
-type Project = {
-  index: string;
-  title: string;
-  tag: string;
-  summary: string;
-  problem: string;
-  solution: string;
-  impact: string;
-  frontend: string[];
-  backend: string[];
-  data: string[];
-  deploy: string[];
-  features: string[];
-  architecture: { from: string; to: string; via: string }[];
-  image: string;
-  links: { label: string; href: string; type: "demo" | "github" | "case" }[];
-};
+type ProjectCategory = "software" | "design" | "data";
 
-const projects: Project[] = [
-  {
-    index: "01",
-    title: "STYLZ Career AI",
-    tag: "Flagship · AI SaaS",
-    summary:
-      "AI-powered resume optimization platform pairing OpenAI with a clean full-stack architecture — built for job seekers who need recruiter-grade output in minutes.",
-    problem:
-      "Job seekers spend hours rewriting resumes for every role with no guarantee of ATS or recruiter alignment.",
-    solution:
-      "A React client posts resume + JD to a Node/Express API, which orchestrates a structured OpenAI prompt, validates the JSON response, and streams the rewritten resume back to the UI.",
-    impact:
-      "Cuts resume tailoring from hours to under two minutes with structured, recruiter-ready output.",
-    frontend: ["React", "Tailwind", "Vite"],
-    backend: ["Node.js", "Express", "OpenAI API"],
-    data: ["JSON schema", "In-memory cache"],
-    deploy: ["Vercel", "GitHub Actions"],
-    features: [
-      "Structured LLM output parsed against a strict JSON schema",
-      "Rate-limited API with retry + graceful error handling",
-      "Stateless architecture — horizontally scalable on edge",
-    ],
-    architecture: [
-      { from: "Client", to: "API", via: "POST /optimize" },
-      { from: "API", to: "OpenAI", via: "structured prompt" },
-      { from: "OpenAI", to: "Client", via: "validated JSON" },
-    ],
-    image: stylz,
-    links: [
-      { label: "Live Demo", href: "https://stylz-career-ai.vercel.app", type: "demo" },
-      { label: "GitHub", href: "https://github.com/sholmes8/stylz-career-ai", type: "github" },
-    ],
-  },
-  {
-    index: "02",
-    title: "Business Filing Workflow System",
-    tag: "Enterprise · Workflow",
-    summary:
-      "Workflow-oriented compliance and filing management system modeled on enterprise operations — designed to align software with how filing teams actually operate (throughput, SLAs, and audits).",
-    problem:
-      "Compliance teams manage filings across spreadsheets, email, and ad-hoc tools, which fragments work, hides risk, and breaks auditability.",
-    solution:
-      "A stage-based operational pipeline modeled in software: normalized Postgres schema, role-based REST endpoints, and an append-only audit log. The UI provides SLA visibility and exception workflows so operators focus on high-value decisions.",
-    impact:
-      "Improves operational throughput, reduces missed SLAs, and creates an auditable source of truth — demonstrating applied systems thinking and workflow-driven software design.",
-    frontend: ["React", "TypeScript", "Recharts"],
-    backend: ["Node.js", "Express", "REST"],
-    data: ["PostgreSQL", "Audit log table"],
-    deploy: ["Render", "GitHub"],
-    features: [
-      "Stage-based filing pipeline with role permissions",
-      "Append-only audit log for full compliance traceability",
-      "Operational KPI dashboard for filings, SLAs, exceptions",
-    ],
-    architecture: [
-      { from: "Operator UI", to: "REST API", via: "auth + RBAC" },
-      { from: "REST API", to: "Postgres", via: "transactional writes" },
-      { from: "Postgres", to: "Dashboard", via: "SLA aggregates" },
-    ],
-    image: filing,
-    links: [
-      { label: "Case Study", href: "#", type: "case" },
-      { label: "GitHub", href: "https://github.com/sholmes8/business-filing-processor", type: "github" },
-    ],
-  },
-  {
-    index: "03",
-    title: "EHR Data Migration & Analytics",
-    tag: "Healthcare · Data",
-    summary:
-      "Simulated healthcare data migration pipeline with reporting layer — mapping legacy EHR records into a clean analytical model with Power BI dashboards.",
-    problem:
-      "Legacy EHR exports arrive inconsistent and unreconciled, blocking analytics and clinical reporting.",
-    solution:
-      "Python ETL extracts raw exports, validates against a target schema, loads into SQL, and feeds Power BI semantic models for leadership-ready dashboards.",
-    impact:
-      "Delivers a validated source-to-target pipeline and dashboards leadership can act on day one.",
-    frontend: ["Power BI"],
-    backend: ["Python", "Pandas"],
-    data: ["SQL", "Star schema", "Validation rules"],
-    deploy: ["Local + scheduled jobs"],
-    features: [
-      "Source-to-target mapping with validation and reconciliation",
-      "Dashboards on patient volume, throughput, and data quality",
-      "HIPAA-aware handling patterns and runbook documentation",
-    ],
-    architecture: [
-      { from: "Legacy EHR", to: "Python ETL", via: "extract + clean" },
-      { from: "Python ETL", to: "SQL Warehouse", via: "validated load" },
-      { from: "SQL", to: "Power BI", via: "semantic model" },
-    ],
-    image: ehr,
-    links: [
-      { label: "Case Study", href: "#", type: "case" },
-      { label: "GitHub", href: "https://github.com/sholmes8/ehr-data-migration-project", type: "github" },
-    ],
-  },
-  {
-    index: "04",
-    title: "STEMSync Mobile",
-    tag: "Mobile · Education",
-    summary:
-      "STEM mentorship and resource platform connecting students with mentors and curated opportunities — built mobile-first with a clean component architecture.",
-    problem:
-      "Underrepresented STEM students lack structured access to mentors and curated learning resources.",
-    solution:
-      "Android client (Java) backed by Firebase for auth, Firestore for matching, and Cloud Messaging for realtime mentor/mentee notifications.",
-    impact:
-      "Creates a low-friction matching flow and curated feed that gets students into mentorship faster.",
-    frontend: ["Java", "Android SDK", "XML layouts"],
-    backend: ["Firebase Auth", "Cloud Functions"],
-    data: ["Firestore", "Realtime DB"],
-    deploy: ["Google Play (internal)"],
-    features: [
-      "Mentor/mentee matching flow with realtime messaging",
-      "Curated resource feed and structured onboarding",
-      "Shipped from research → prototype → build",
-    ],
-    architecture: [
-      { from: "Android Client", to: "Firebase Auth", via: "OAuth flow" },
-      { from: "Client", to: "Firestore", via: "match queries" },
-      { from: "Cloud Fn", to: "Client", via: "FCM push" },
-    ],
-    image: stemsync,
-    links: [
-      { label: "Live Demo", href: "#", type: "demo" },
-      { label: "GitHub Coming Soon", href: "#", type: "disabled" },
-    ],
-  },
-];
-
-function LinkIcon({ type }: { type: "demo" | "github" | "case" }) {
-  if (type === "github") return <Github className="h-4 w-4" />;
-  if (type === "demo") return <ExternalLink className="h-4 w-4" />;
-  return <ArrowUpRight className="h-4 w-4" />;
+interface ProjectLink {
+  label: string;
+  href: string;
 }
 
-const stackRows = [
-  { label: "Frontend", icon: Layers, key: "frontend" as const },
-  { label: "Backend", icon: Server, key: "backend" as const },
-  { label: "Data", icon: Database, key: "data" as const },
-  { label: "Deploy", icon: Cloud, key: "deploy" as const },
+interface ProjectDetail {
+  heading: string;
+  text: string;
+}
+
+interface ProjectFeature {
+  title: string;
+  category: ProjectCategory;
+  index: string;
+  description: string;
+  cardStatus: string;
+  status: string;
+  image: string;
+  imageAlt: string;
+  imageLabel: string;
+  imageCaption: string;
+  details: ProjectDetail[];
+  links: ProjectLink[];
+}
+
+const projects: ProjectFeature[] = [
+  {
+    title: "STYLZ Career AI",
+    category: "software",
+    index: "01",
+    description: "AI-powered résumé analysis and job-match scoring platform.",
+    cardStatus: "Early-access web app · Live demo",
+    status:
+      "Early-access web application. The public interface is available; API results were not exercised during this review.",
+    image: careerAiImage,
+    imageAlt:
+      "Live STYLZ Career AI early-access interface with empty résumé and job-description fields.",
+    imageLabel: "LIVE EARLY-ACCESS INTERFACE",
+    imageCaption:
+      "Authentic capture of the live demo's empty input and results panels. No résumé or job-description data was submitted.",
+    details: [
+      {
+        heading: "Objective",
+        text: "Help job seekers compare a résumé with a target job description and receive structured alignment feedback.",
+      },
+      {
+        heading: "Approach",
+        text: "A React and Vite client sends the résumé and job description to an Express endpoint, which requests structured analysis from OpenAI.",
+      },
+      {
+        heading: "Technology",
+        text: "React, JavaScript, Vite, Node.js, Express, and the OpenAI API.",
+      },
+      {
+        heading: "Key functionality",
+        text: "Source implements résumé and job-description inputs, résumé and match scores, strengths, gaps, suggestions, optimized résumé output, copy, and text-file download.",
+      },
+      {
+        heading: "Architecture",
+        text: "Browser client → POST /optimize → Express API → OpenAI chat completion → structured JSON results returned to the client.",
+      },
+      {
+        heading: "Evidence and limits",
+        text: "The public demo responds and the source repository is available. The AI API flow, generated output, and performance claims were not independently tested.",
+      },
+    ],
+    links: [
+      { label: "Live early-access demo", href: "https://stylz-career-ai.vercel.app" },
+      { label: "Source repository", href: "https://github.com/sholmes8/stylz-career-ai" },
+    ],
+  },
+  {
+    title: "STYLZ Pro",
+    category: "design",
+    index: "02",
+    description:
+      "SaaS product requirements, user roles, scheduling workflows, and relational data models for beauty and wellness professionals.",
+    cardStatus: "Software product design · Concept",
+    status:
+      "Product-design concept. No public repository or working prototype was found during review.",
+    image: stylzProImage,
+    imageAlt:
+      "Conceptual beauty and wellness product dashboard illustration, not a deployed product screenshot.",
+    imageLabel: "CONCEPTUAL PRODUCT ART",
+    imageCaption:
+      "Conceptual product illustration; it is not a screenshot of a shipped application.",
+    details: [
+      {
+        heading: "Objective",
+        text: "Define a SaaS product foundation for beauty and wellness professionals.",
+      },
+      {
+        heading: "Approach",
+        text: "Document product requirements, user roles, scheduling workflows, and relational data models before implementation.",
+      },
+      {
+        heading: "Technology",
+        text: "No implementation stack is claimed; this work is described as software product design.",
+      },
+      {
+        heading: "Key functionality",
+        text: "The documented scope centers on user roles, appointment scheduling, and the data relationships needed to support the service.",
+      },
+      {
+        heading: "Architecture",
+        text: "Requirements and workflow modeling only. No running service, database, or technical architecture could be verified.",
+      },
+      {
+        heading: "Evidence and limits",
+        text: "The updated résumé identifies this as product design. No public repository, prototype, or live demo was located.",
+      },
+    ],
+    links: [],
+  },
+  {
+    title: "STYLZ Studios",
+    category: "design",
+    index: "03",
+    description:
+      "Studio website with a six-scene editorial coming-soon experience and email sign-up form.",
+    cardStatus: "Live website · Source repository unavailable",
+    status:
+      "The public website is live. The supplied source repository URL returned 404 during review.",
+    image: stylzStudiosImage,
+    imageAlt:
+      "Authentic opening scene of the live STYLZ Studios website, showing its animated gold hourglass.",
+    imageLabel: "LIVE SITE · OPENING SCENE",
+    imageCaption:
+      "Authentic first-scene capture from stylzstudios.com. The visible sign-up form and its data persistence were not submitted or tested.",
+    details: [
+      {
+        heading: "Objective",
+        text: "Present the studio through an immersive editorial landing page and introduce a launch-notification sign-up.",
+      },
+      {
+        heading: "Approach",
+        text: "The public page presents six navigable scenes with replay and pause controls, an animated hourglass, and a sign-up form with consent and a honeypot field.",
+      },
+      {
+        heading: "Technology",
+        text: "The updated résumé lists Cloudflare hosting and D1-backed sign-up. The supplied repository URL returned 404, so the stack and D1 implementation could not be independently verified.",
+      },
+      {
+        heading: "Key functionality",
+        text: "The live page and its scene controls are accessible. Email submission and persistence were not tested.",
+      },
+      {
+        heading: "Architecture",
+        text: "Only the public front end was inspectable. The sign-up service, storage flow, and deployment configuration could not be confirmed without source access.",
+      },
+      {
+        heading: "Evidence and limits",
+        text: "The public URL returned successfully. The repository link is intentionally omitted because it was unavailable; no sign-up delivery or backend behavior is claimed.",
+      },
+    ],
+    links: [{ label: "Visit STYLZ Studios", href: "https://stylzstudios.com" }],
+  },
+  {
+    title: "Business Filing Workflow Analysis",
+    category: "data",
+    index: "04",
+    description:
+      "Analysis of filing data to examine operational bottlenecks, status trends, and turnaround times.",
+    cardStatus: "SQL and Excel artifacts · Power BI unverified",
+    status:
+      "SQL, CSV, and Excel analysis artifacts are available. The related workflow-system repository is a separate project.",
+    image: filingAnalysisImage,
+    imageAlt:
+      "Excel filing analysis dashboard with charts for filing types, status, and average processing time.",
+    imageLabel: "EXCEL ANALYSIS · SCREENSHOT",
+    imageCaption:
+      "Authentic Excel dashboard image from the SQL analysis repository; it is not a Power BI report.",
+    details: [
+      {
+        heading: "Objective",
+        text: "Analyze structured filing data to identify processing patterns, delays, and potential workflow bottlenecks.",
+      },
+      {
+        heading: "Approach",
+        text: "SQL queries group filing counts, statuses, processing time, delays, rejection reasons, and workload by filing type, jurisdiction, and team; the repository also includes a CSV dataset and Excel dashboard image.",
+      },
+      {
+        heading: "Technology",
+        text: "SQL, CSV, and Excel are evidenced in sql-workflow-analysis. A usable Power BI project was not verified.",
+      },
+      {
+        heading: "Key functionality",
+        text: "The checked-in queries calculate filing volumes, status distributions, average processing days, delayed filings, rejection reasons, and team workloads.",
+      },
+      {
+        heading: "Architecture",
+        text: "CSV filing dataset → SQL analysis queries → Excel charts. The separate business-filing-processor repository documents requirements and a modeled workflow system; it is not the analytics dashboard.",
+      },
+      {
+        heading: "Evidence and limits",
+        text: "The SQL repository contains query, dataset, and Excel image artifacts; no measured operational impact is claimed. The related repository says its workflow details are generalized. Its dashboard and screenshot files are 1 byte and are not usable evidence.",
+      },
+    ],
+    links: [
+      {
+        label: "SQL analysis repository",
+        href: "https://github.com/sholmes8/sql-workflow-analysis",
+      },
+      {
+        label: "Related workflow-system analysis",
+        href: "https://github.com/sholmes8/business-filing-processor",
+      },
+    ],
+  },
+  {
+    title: "STEMSync",
+    category: "software",
+    index: "05",
+    description:
+      "Android application connecting STEM students with mentorship and educational resources.",
+    cardStatus: "Résumé-listed project · No public repo or demo",
+    status:
+      "The updated résumé lists an Android application. No public repository, live demo, or app-store listing was found.",
+    image: stemsyncImage,
+    imageAlt:
+      "Conceptual STEM mentorship mobile-app illustration, not an implementation screenshot.",
+    imageLabel: "CONCEPTUAL MOBILE ART",
+    imageCaption:
+      "Conceptual mobile illustration; it is not a screenshot of a published application.",
+    details: [
+      {
+        heading: "Objective",
+        text: "Connect STEM students with mentorship and educational resources.",
+      },
+      {
+        heading: "Approach",
+        text: "The updated résumé describes an Android application for STEM mentorship and learning resources.",
+      },
+      {
+        heading: "Technology",
+        text: "Kotlin, Firebase, and Android Studio, as listed in the updated résumé.",
+      },
+      {
+        heading: "Key functionality",
+        text: "Mentorship and educational resources are the résumé-supported scope; specific implemented flows could not be inspected.",
+      },
+      {
+        heading: "Architecture",
+        text: "No source repository or prototype was available to verify the Android, Firebase, or data architecture.",
+      },
+      {
+        heading: "Evidence and limits",
+        text: "The résumé lists the project and stack. No public demo, repository, store publication, measured outcome, or production status is claimed.",
+      },
+    ],
+    links: [],
+  },
+  {
+    title: "EHR Data Migration & Analytics",
+    category: "data",
+    index: "06",
+    description:
+      "Simulated healthcare data workflow exploring validation, reconciliation, and analytical reporting.",
+    cardStatus: "Simulated project · SQL, CSV, and Excel artifacts",
+    status:
+      "A simulated project. The public repository contains SQL, CSV, and Excel reporting artifacts; no production EHR connection is claimed.",
+    image: ehrDashboardImage,
+    imageAlt:
+      "Excel dashboard for simulated appointment-provider, appointment-status, and department summaries.",
+    imageLabel: "SIMULATED EXCEL DASHBOARD",
+    imageCaption:
+      "Authentic dashboard image from the explicitly simulated EHR repository. It summarizes appointment data; it is not a live healthcare system.",
+    details: [
+      {
+        heading: "Objective",
+        text: "Model a healthcare data workflow and explore appointment reporting without connecting to a production EHR.",
+      },
+      {
+        heading: "Approach",
+        text: "The repository describes a simulated paper-to-EHR transition and includes an appointments CSV, SQL queries, and an Excel dashboard image.",
+      },
+      {
+        heading: "Technology",
+        text: "SQL, CSV, and Excel are evidenced in the repository. Python, Pandas, and Power BI were not found in the inspected source or assets.",
+      },
+      {
+        heading: "Key functionality",
+        text: "SQL queries summarize appointments by provider, status, department, date, and visit type, including no-show and cancellation categories.",
+      },
+      {
+        heading: "Architecture",
+        text: "Simulated appointment CSV → SQL queries → Excel charts. No executable migration pipeline or production healthcare integration was found.",
+      },
+      {
+        heading: "Evidence and limits",
+        text: "The README explicitly identifies the work as a simulation. The dashboard and query artifacts are available; no measured clinical or operational outcome is claimed.",
+      },
+    ],
+    links: [
+      {
+        label: "Simulated project repository",
+        href: "https://github.com/sholmes8/ehr-data-migration-project",
+      },
+    ],
+  },
 ];
 
+const filters = [
+  { value: "all", label: "All work" },
+  { value: "software", label: "Software" },
+  { value: "design", label: "Design" },
+  { value: "data", label: "Data & systems" },
+] as const;
+
 export function Projects() {
+  const [filter, setFilter] = useState<(typeof filters)[number]["value"]>("all");
+  const [selectedProject, setSelectedProject] = useState<ProjectFeature | null>(null);
+  const dialogRef = useRef<HTMLDialogElement>(null);
+
+  useEffect(() => {
+    const dialog = dialogRef.current;
+    if (selectedProject && dialog && !dialog.open) {
+      dialog.showModal();
+      dialog.querySelector<HTMLButtonElement>(".close")?.focus({ preventScroll: true });
+    }
+  }, [selectedProject]);
+
   return (
-    <Section
-      id="projects"
-      eyebrow="Technical Case Studies"
-      title={
-        <>
-          <span className="block leading-[1.05]">Built systems, not</span>
-          <span className="block text-gradient italic leading-[1.05]">just assignments.</span>
-        </>
-      }
-      description="Each project below is scoped like a real product — problem, solution, technical stack, and outcome. Projects integrate systems-thinking, operational workflows, analytics, and applied AI alongside production-minded software practices."
-    >
-      <div className="space-y-28 md:space-y-36">
-        {projects.map((p, i) => (
-          <motion.article
-            key={p.title}
-            initial={{ opacity: 0, y: 24 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-100px" }}
-            transition={{ duration: 0.65, delay: i * 0.06 }}
-            className="grid lg:grid-cols-12 gap-8 lg:gap-12"
+    <section className="section reveal" id="work" aria-labelledby="work-title">
+      <div className="section-top">
+        <div>
+          <div className="index">02 / Portfolio</div>
+          <h2 className="display" id="work-title">
+            Selected Work.
+          </h2>
+        </div>
+        <p>From concept to creation.</p>
+      </div>
+
+      <div className="filters" role="group" aria-label="Filter projects">
+        {filters.map(({ value, label }) => (
+          <button
+            className="filter"
+            type="button"
+            key={value}
+            data-filter={value}
+            aria-pressed={filter === value}
+            onClick={() => setFilter(value)}
           >
-            {/* LEFT — Visual + Architecture */}
-            <div className={`lg:col-span-7 space-y-5 ${i % 2 === 1 ? "lg:order-2" : ""}`}>
-              <div className="group relative overflow-hidden rounded-2xl border border-border shadow-card transition-transform duration-300 hover:-translate-y-1 hover:shadow-amber">
-                <div className="absolute top-0 inset-x-0 z-20 flex items-center gap-2 px-4 py-2.5 bg-background/70 backdrop-blur-md border-b border-border/60">
-                  <span className="h-2.5 w-2.5 rounded-full bg-destructive/70" />
-                  <span className="h-2.5 w-2.5 rounded-full bg-primary/70" />
-                  <span className="h-2.5 w-2.5 rounded-full bg-accent/70" />
-                  <span className="ml-3 font-mono text-[10px] text-muted-foreground truncate">
-                    ~/projects/{p.title.toLowerCase().replace(/[^a-z]+/g, "-")}
-                  </span>
-                  <span className="ml-auto font-mono text-[10px] text-primary/80">main</span>
-                </div>
-                <div className="absolute inset-0 bg-gradient-to-tr from-primary/10 via-transparent to-accent/10 opacity-60 mix-blend-overlay z-10" />
-                <img
-                  src={p.image}
-                  alt={p.title}
-                  loading="lazy"
-                  width={1280}
-                  height={832}
-                  className="w-full h-auto pt-8 transition-transform duration-700 group-hover:scale-[1.02]"
-                />
-                <div className="absolute top-12 left-4 z-20 glass rounded-full px-3 py-1 text-[10px] font-mono uppercase tracking-wider text-foreground/80">
-                  {p.tag}
-                </div>
-              </div>
+            {label}
+          </button>
+        ))}
+      </div>
 
-              {/* Architecture flow */}
-              <div className="rounded-2xl border border-border bg-card/30 p-5">
-                <div className="flex items-center justify-between mb-4">
-                  <span className="font-mono text-[10px] uppercase tracking-[0.25em] text-primary">
-                    System Flow
-                  </span>
-                  <span className="font-mono text-[10px] text-muted-foreground">
-                    request lifecycle
-                  </span>
-                </div>
-                <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-1 overflow-x-auto">
-                  {p.architecture.map((a, idx) => (
-                    <div key={idx} className="flex sm:flex-col gap-2 sm:items-stretch items-center shrink-0">
-                      <div className="rounded-lg border border-border/60 bg-background/40 px-3 py-2 min-w-[120px]">
-                        <div className="font-mono text-[10px] text-muted-foreground">node</div>
-                        <div className="text-xs text-foreground">{a.from}</div>
-                        <div className="font-mono text-[9px] text-primary/80 mt-1 truncate">
-                          → {a.via}
-                        </div>
-                        <div className="text-xs text-foreground mt-0.5">{a.to}</div>
-                      </div>
-                      {idx < p.architecture.length - 1 && (
-                        <span className="font-mono text-primary/60 text-xs self-center hidden sm:inline">
-                          →
-                        </span>
-                      )}
-                    </div>
-                  ))}
-                </div>
-              </div>
+      <div className="project-grid">
+        {projects.map((project) => (
+          <article
+            className="project"
+            data-category={project.category}
+            hidden={filter !== "all" && filter !== project.category}
+            key={project.title}
+          >
+            <div className="project-art">
+              <img src={project.image} alt={project.imageAlt} loading="lazy" />
+              <span>{project.title}</span>
+              <b>{project.imageLabel}</b>
             </div>
+            <div className="index">
+              {project.index} / {project.category}
+            </div>
+            <h3>{project.title}</h3>
+            <p>{project.description}</p>
+            <p className="project-status">{project.cardStatus}</p>
+            <button
+              className="text-link"
+              type="button"
+              aria-label={`Read ${project.title} feature`}
+              onClick={() => setSelectedProject(project)}
+            >
+              Read feature <span aria-hidden="true">↗</span>
+            </button>
+          </article>
+        ))}
+      </div>
 
-            {/* RIGHT — Narrative + Stack breakdown */}
-            <div className={`lg:col-span-5 ${i % 2 === 1 ? "lg:order-1" : ""}`}>
-              <div className="font-mono text-xs text-primary mb-3">CASE STUDY — {p.index} / 04</div>
-              <h3 className="font-display text-4xl md:text-5xl leading-[1.05] mb-4">{p.title}</h3>
-              <p className="text-muted-foreground leading-relaxed mb-6">{p.summary}</p>
-
-              {/* Problem / Solution / Impact */}
-              <div className="space-y-3 mb-6">
-                {[
-                  { k: "Problem", v: p.problem },
-                  { k: "Solution", v: p.solution },
-                  { k: "Impact", v: p.impact },
-                ].map((b, idxB) => (
-                  <motion.div
-                    key={b.k}
-                    initial={{ opacity: 0, y: 24 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ duration: 0.55, delay: i * 0.06 + idxB * 0.04 }}
-                    className="rounded-xl border border-border/60 bg-card/30 p-4 transition-transform duration-300 group hover:-translate-y-0.5"
-                  >
-                    <div className="font-mono text-[10px] uppercase tracking-[0.2em] text-primary mb-1.5">{b.k}</div>
-                    <p className="text-xs text-foreground/85 leading-relaxed">{b.v}</p>
-                  </motion.div>
-                ))}
-              </div>
-
-              {/* Stack breakdown */}
-              <motion.div
-                initial={{ opacity: 0, y: 24 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.55, delay: i * 0.06 + 0.12 }}
-                className="rounded-xl border border-border/60 bg-card/20 p-4 mb-6"
-              >
-                <div className="font-mono text-[10px] uppercase tracking-[0.2em] text-muted-foreground mb-3">
-                  Technical Stack
-                </div>
-                <div className="space-y-2.5">
-                  {stackRows.map((row) => (
-                    <div key={row.label} className="grid grid-cols-[80px_1fr] gap-3 items-start">
-                      <div className="flex items-center gap-1.5 pt-0.5">
-                        <row.icon className="h-3 w-3 text-primary" />
-                        <span className="font-mono text-[10px] uppercase tracking-wider text-muted-foreground">
-                          {row.label}
-                        </span>
-                      </div>
-                      <div className="flex flex-wrap gap-1.5">
-                        {p[row.key].map((s) => (
-                          <span
-                            key={s}
-                            className="font-mono text-[10px] rounded border border-border/60 bg-background/40 px-2 py-0.5 text-foreground/80"
-                          >
-                            {s}
-                          </span>
-                        ))}
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </motion.div>
-
-              {/* Key features */}
-              <div className="font-mono text-[10px] uppercase tracking-[0.2em] text-muted-foreground mb-2">Key Engineering</div>
-              <ul className="space-y-2 mb-6">
-                {p.features.map((h, fi) => (
-                  <motion.li
-                    key={h}
-                    initial={{ opacity: 0, y: 12 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ duration: 0.45, delay: i * 0.06 + fi * 0.03 }}
-                    className="flex gap-3 text-sm text-foreground/80"
-                  >
-                    <span className="mt-2 h-1 w-1 rounded-full bg-primary shrink-0" />
-                    {h}
-                  </motion.li>
-                ))}
-              </ul>
-
-              <div className="flex flex-wrap gap-3">
-                {p.links.map((l) => (
+      <dialog
+        className="project-dialog"
+        ref={dialogRef}
+        aria-labelledby="project-dialog-title"
+        onClose={() => setSelectedProject(null)}
+        onCancel={(event) => {
+          event.preventDefault();
+          dialogRef.current?.close();
+        }}
+        onKeyDown={(event) => {
+          if (event.key === "Escape") {
+            event.preventDefault();
+            dialogRef.current?.close();
+          }
+        }}
+        onClick={(event) => {
+          if (event.target === event.currentTarget) dialogRef.current?.close();
+        }}
+      >
+        <button
+          className="close"
+          type="button"
+          aria-label="Close dialog"
+          onClick={() => dialogRef.current?.close()}
+        >
+          ×
+        </button>
+        {selectedProject && (
+          <div className="project-dialog-content" id="modal-content">
+            <div className="eyebrow">The Professional Edition / Project feature</div>
+            <h2 id="project-dialog-title">{selectedProject.title}</h2>
+            <p className="project-dialog-summary">{selectedProject.description}</p>
+            <p className="tiny muted">{selectedProject.status}</p>
+            <figure className="project-dialog-art">
+              <img src={selectedProject.image} alt={selectedProject.imageAlt} />
+              <figcaption className="note">{selectedProject.imageCaption}</figcaption>
+            </figure>
+            <div className="project-details">
+              {selectedProject.details.map((detail) => (
+                <section key={detail.heading}>
+                  <h3>{detail.heading}</h3>
+                  <p>{detail.text}</p>
+                </section>
+              ))}
+            </div>
+            {selectedProject.links.length > 0 && (
+              <div className="project-links" aria-label="Project links">
+                {selectedProject.links.map((link) => (
                   <a
-                    key={l.label}
-                    href={l.href}
-                    target={l.href.startsWith("http") ? "_blank" : undefined}
-                    rel="noreferrer"
-                    className={`group inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-sm font-medium transition-all ${
-                      l.type === "demo"
-                        ? "bg-primary text-primary-foreground hover:shadow-amber"
-                        : "border border-border hover:border-primary/40 text-foreground/90 hover:text-primary"
-                    }`}
+                    className="button"
+                    href={link.href}
+                    key={link.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
                   >
-                    <LinkIcon type={l.type} />
-                    {l.label}
+                    {link.label}{" "}
+                    <span className="arrow" aria-hidden="true">
+                      ↗
+                    </span>
                   </a>
                 ))}
               </div>
-            </div>
-          </motion.article>
-        ))}
-      </div>
-    </Section>
+            )}
+          </div>
+        )}
+      </dialog>
+    </section>
   );
 }

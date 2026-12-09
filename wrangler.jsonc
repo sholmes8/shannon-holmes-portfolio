@@ -1,6 +1,11 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "shannon-holmes-portfolio",
+  "name": "shannonholmes",
+  "workers_dev": true,
+  "routes": [
+    { "pattern": "shannonholmes.com", "custom_domain": true },
+    { "pattern": "www.shannonholmes.com", "custom_domain": true },
+  ],
   "compatibility_date": "2025-09-24",
   "compatibility_flags": ["nodejs_compat"],
   "main": "src/server.ts",
