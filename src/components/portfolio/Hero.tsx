@@ -58,7 +58,7 @@ export function Hero({ onOpenResume }: HeroProps) {
           </a>
           <a
             className="button"
-            href="https://www.linkedin.com/in/shannon-holmes-/"
+            href="https://www.linkedin.com/in/Shannon-Holmes-"
             target="_blank"
             rel="noopener noreferrer"
           >

@@ -15,20 +15,11 @@ import { Vision } from "@/components/portfolio/Vision";
 
 export const Route = createFileRoute("/")({
   head: () => ({
-    meta: [
-      { title: "Shannon Holmes — The Professional Edition" },
+    links: [
       {
-        name: "description",
-        content:
-          "An exploration of technology, creativity, innovation, and the woman behind the work.",
+        rel: "canonical",
+        href: "https://shannonholmes.com/",
       },
-      { property: "og:title", content: "Shannon Holmes — The Professional Edition" },
-      {
-        property: "og:description",
-        content:
-          "An exploration of technology, creativity, innovation, and the woman behind the work.",
-      },
-      { property: "og:type", content: "website" },
     ],
   }),
   component: Index,

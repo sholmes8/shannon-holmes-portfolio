@@ -134,7 +134,7 @@ export function Contact({ onOpenResume }: ContactProps) {
             </a>
             <a
               className="correspondence-link"
-              href="https://www.linkedin.com/in/shannon-holmes-/"
+              href="https://www.linkedin.com/in/Shannon-Holmes-"
               target="_blank"
               rel="noopener noreferrer"
             >
@@ -170,7 +170,7 @@ export function Contact({ onOpenResume }: ContactProps) {
               </span>
             </button>
           </div>
-          <div className="correspondence-zone">Eastern Time / United States</div>
+          <div className="correspondence-zone">Rockville, Maryland / Eastern Time</div>
         </aside>
       </div>
     </section>

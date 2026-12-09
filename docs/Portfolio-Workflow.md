@@ -1,178 +1,117 @@
-# Personal Portfolio — Maintenance Guide
+# Portfolio Maintenance and Release Workflow
 
-## Project information
+## Current project state
 
-- GitHub: https://github.com/sholmes8/shannon-holmes-portfolio
-- Repository URL: https://github.com/sholmes8/shannon-holmes-portfolio.git
-- Current public website: https://shannonholmes.shannonmholmes208.workers.dev
-- Local project: `$HOME\Downloads\shannon-holmes-portfolio`
-- Hosting: Cloudflare Workers
-- Stack: React, TypeScript, TanStack Start, Vite, Tailwind CSS
-- Production source branch: `main`
-- Content-refresh branch: `recruiter-portfolio-refresh`
-- Proposed editorial branch: `editorial-luxury-resume-reveal` (verify it exists locally before assuming it has been created)
-- Draft pull request: https://github.com/sholmes8/shannon-holmes-portfolio/pull/3
+- Repository: [sholmes8/shannon-holmes-portfolio](https://github.com/sholmes8/shannon-holmes-portfolio)
+- Approved implementation branch: `editorial-luxury-resume-reveal`
+- Existing production Worker: `shannonholmes`
+- Primary domain: <https://shannonholmes.com>
+- Secondary domain: <https://www.shannonholmes.com>
+- Existing Worker URL: <https://shannonholmes.shannonmholmes208.workers.dev>
+- Both custom domains and the Worker URL returned HTTP 200 over verified HTTPS on December 8, 2026. Neither custom domain redirects to the other.
+- The live endpoints still serve the previous portfolio; this release candidate has not been deployed.
+- Current résumé file: `public/ShannonHolmes-Resume.pdf` (updated December 8, 2026; preserve its filename and contents)
+- Production release: not deployed; `v2.0.0-rc.1` remains an engineering checkpoint.
+- GitHub Releases `v1.0.0` and `v1.1.0` are published. Publish `v2.0.0` only after successful production deployment.
 
-Design rule: preserve the original design on `main` and the monochrome/content refresh on `recruiter-portfolio-refresh`. The separate editorial branch is for the newly proposed newspaper-inspired design. See `DESIGN-BRIEF.md` and `EDITORIAL-DESIGN-BRIEF.md`. Keep career inquiries discreet in Contact. Describe VetsEZ as the employer supporting federal healthcare technology for the U.S. Department of Veterans Affairs.
+The Cloudflare dashboard settings were confirmed by the owner: connected repository `sholmes8/shannon-holmes-portfolio`, production branch `main`, non-production branch builds disabled, root directory `/`, build command `bun run build`, deploy command `npx wrangler deploy`, and version command `npx wrangler versions upload`. The dashboard itself was not inspected programmatically.
 
-## 1. Clone the project (one-time setup)
+Preserve the approved editorial design and the historical releases:
 
-Run in the VS Code PowerShell terminal. If the project folder already exists, skip cloning and use section 2.
+- `v1.0.0` — Original Portfolio
+- `v1.1.0` — Recruiter Portfolio Refresh
+- `v2.0.0-rc.1` — The Professional Edition release candidate
 
-```powershell
-cd "$HOME\Downloads"
-git clone https://github.com/sholmes8/shannon-holmes-portfolio.git
-cd shannon-holmes-portfolio
-code .
-```
+Do not rewrite historical release records, create replacement tags, or claim that the release candidate is deployed.
 
-Cloning only downloads a local copy. It does not publish or change the live website.
+## Professional information
 
-## 2. Reopen the project anytime
+The current site is reconciled with the updated résumé for seven professional experience entries, education, IBM Introduction to Data Analytics credential, technical skills, leadership roles, email, and social links. The seven-position experience carousel and separate education section remain. The Beyond the Code section keeps its approved two-column Leadership & Community / Entrepreneurship & Vision layout, with Builders Club Instructor represented as leadership content rather than a dated professional position.
 
-```powershell
-cd "$HOME\Downloads\shannon-holmes-portfolio"
-code .
-```
+Cloudflare Registrar purchase and custom-domain connections are confirmed by the owner. The supplied PDF lists `www.shannonholmes.com`; both `https://shannonholmes.com/` and `https://www.shannonholmes.com/` now pass HTTPS checks. The PDF has been preserved unchanged (SHA-256 `220DE8AAFA48E9481F6AF0A3697C7149D10996FC49D0E66B2727154EF47CA140`).
 
-In VS Code, open Terminal > New Terminal (Ctrl + backtick).
+## Project evidence and links
 
-## 3. Check repository and branch
+| Project                           | Verified evidence and limitations                                                                                                                                                                                                                                                                           |
+| --------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| STYLZ Career AI                   | Live early-access interface and public repository. Source describes a React client, Express `POST /optimize` endpoint, OpenAI completion, structured analysis, copy, and text download. The live AI API was not submitted test data.                                                                        |
+| STYLZ Pro                         | Résumé-listed product design for requirements, user roles, scheduling workflows, and relational models. No public repository or prototype was located.                                                                                                                                                      |
+| STYLZ Studios                     | Public site responds and presents six scenes, motion controls, and a sign-up form. The supplied repository URL returned 404; Cloudflare/D1 behavior and form delivery are not independently verified.                                                                                                       |
+| Business Filing Workflow Analysis | `sql-workflow-analysis` contains SQL queries, a CSV dataset, and an Excel dashboard image. `business-filing-processor` is a separate workflow/system analysis repository. Its Power BI and screenshot artifacts are 1 byte and not usable. Avoid confidential employer data and unsupported outcome claims. |
+| STEMSync                          | The résumé lists Kotlin, Firebase, and Android Studio. No public repository, demo, or app-store listing was found; available artwork is labeled conceptual.                                                                                                                                                 |
+| EHR Data Migration & Analytics    | Explicitly simulated. The public repository contains SQL, CSV, and Excel artifacts. Python/Pandas and Power BI implementation were not present in the inspected repository.                                                                                                                                 |
 
-```powershell
-git remote -v
-git status
-git --no-pager branch -a
-```
+Use only links that are verified in the project feature data. Do not add dummy URLs, unpublished repositories, unverified store listings, or unsupported production and performance claims. Keep the studio repository, missing STEMSync repository, and missing STYLZ Pro prototype unlinked until they are accessible.
 
-Confirm the remote points to your portfolio repository. If there are uncommitted changes, review or save them before switching branches or pulling updates. Never discard them blindly. If a Git output screen shows `:` or `(END)`, press Q to exit the pager.
+## Local development
 
-## 4. Retrieve the current draft safely
-
-From a clean working directory:
+Prerequisites: Node.js and Bun. From the repository root:
 
 ```powershell
-git fetch origin
-git switch recruiter-portfolio-refresh
-git pull --ff-only origin recruiter-portfolio-refresh
-git status
-```
-
-If Git cannot switch to the branch because it has no local copy, use `git switch --track origin/recruiter-portfolio-refresh` instead. If pulling fails, stop and investigate rather than forcing it.
-
-This changes the checked-out local files only. Do not merge the pull request or deploy yet.
-
-For a future independent update, start from a clean, current main branch and create a new uniquely named branch:
-
-```powershell
-git switch main
-git pull --ff-only origin main
-git switch -c portfolio-next-update
-```
-
-## 5. Install dependencies and preview locally
-
-This repository uses Bun (`bun.lock`). A previous `npm install` failed because a newer TanStack React Start version required Vite 8 while the project selected Vite 7. Do not use `--force`, delete the lockfile, or upgrade dependencies simply to work around the conflict.
-
-```powershell
-node --version
-bun --version
-```
-
-If Bun is not installed, run `npm install -g bun` and reopen the terminal. Then install the locked dependencies and start the local preview:
-
-```powershell
+git status --short --branch
 bun install --frozen-lockfile
 bun run dev
 ```
 
-Open the local URL printed in the terminal. Press Ctrl+C to stop the server. If installation or the dev server fails, record the error and stop before modifying dependencies. Do not assume installation succeeded until you see the output.
-
-### Create the editorial branch without losing existing work
-
-First save files in VS Code and review your current branch and changes:
-
-```powershell
-git branch --show-current
-git status --short
-git diff --stat
-git diff
-```
-
-If you have intended changes on `recruiter-portfolio-refresh`, review and stage only those files, then commit them there. Check for staged changes with `git diff --cached`. Do not blindly stage all files or discard anything. If the current branch is unexpected or a pull reports divergence, stop and resolve it before continuing.
-
-Once the refresh branch is clean, create the editorial branch from its current commit:
-
-```powershell
-git switch recruiter-portfolio-refresh
-git switch -c editorial-luxury-resume-reveal
-```
-
-If the editorial branch already exists, use `git switch editorial-luxury-resume-reveal` instead. Confirm the branch before editing. Keep `main` untouched. A remote push may trigger CI or preview deployment; verify Cloudflare's branch settings before pushing.
-
-## 6. Know which files to edit
-
-| File | Purpose |
-| --- | --- |
-| `src/styles.css` | Global colors, gradients and visual effects |
-| `src/components/portfolio/Hero.tsx` | Homepage introduction |
-| `src/components/portfolio/About.tsx` | Education, certifications, technical skills |
-| `src/components/portfolio/Experience.tsx` | Employment history |
-| `src/components/portfolio/Projects.tsx` | Project case studies |
-| `src/components/portfolio/Contact.tsx` | Professional inquiries and contact details |
-| `src/components/portfolio/Nav.tsx` | Navigation links |
-| `src/components/portfolio/Footer.tsx` | Social and footer links |
-| `src/components/portfolio/Vision.tsx` | Professional vision |
-| `src/routes/index.tsx` | Homepage composition and metadata |
-| `public/ShannonHolmes-Resume.pdf` | Downloadable resume (preserve filename) |
-| `wrangler.jsonc` | Cloudflare Worker configuration — do not change casually |
-| `vite.config.ts` | Build configuration — do not change casually |
-
-## 7. Test before committing
-
-- [ ] Changes match the approved design brief for the current branch. Original design remains available in its own branch.
-- [ ] Palette and text contrast are readable on desktop and mobile. Editorial branch uses restrained glossy gold on a black-and-white paper foundation.
-- [ ] Current role, employment dates, education, certifications and skills are correct.
-- [ ] Project descriptions accurately reflect implemented versus planned functionality.
-- [ ] Latest resume PDF opens and downloads from every resume button.
-- [ ] Contact and social links work.
-- [ ] No broken links, unexpected layout changes, or private work information.
-- [ ] Production build succeeds.
+Use the local URL printed by Vite. Stop the development server with Ctrl+C. Build and validate before proposing a release:
 
 ```powershell
 bun run build
-git status
-git diff
+bunx tsc --noEmit
+bunx eslint src/components/portfolio/About.tsx src/components/portfolio/BeyondCode.tsx src/components/portfolio/Contact.tsx src/components/portfolio/EditorialIntro.tsx src/components/portfolio/Experience.tsx src/components/portfolio/Footer.tsx src/components/portfolio/Hero.tsx src/components/portfolio/Projects.tsx src/components/portfolio/Vision.tsx src/routes/__root.tsx src/routes/index.tsx
+git diff --check
 ```
 
-Run `bun run lint` as an additional check. Resolve errors before publishing; review warnings rather than assuming all are new.
+The lint command targets changed portfolio and route files. Linting the whole portfolio directory also includes unchanged `Section.tsx`, which has pre-existing CRLF/Prettier diagnostics. The package manifest does not define a test script. Record focused browser checks separately rather than describing them as an automated test suite.
 
-## 8. Save approved changes to GitHub
+## Content, accessibility, and asset checks
 
-Make sure `git status` shows the intended draft branch. Stage only reviewed files using VS Code Source Control or `git add <specific-file-path>`. Then:
+- Confirm résumé preview and download both use `public/ShannonHolmes-Resume.pdf`; do not recreate or overwrite the supplied PDF.
+- Verify the seven experience records, education, technical index, leadership content, email, and exact user-provided LinkedIn URL against the current résumé.
+- Verify project category counts, all six dialogs, project image requests, and every active external URL.
+- Test navigation, keyboard focus, dialog Escape behavior, timeline controls, responsive widths, and reduced-motion behavior.
+- Keep the contact form transparent: it validates fields and opens a `mailto:` draft. The site does not deliver messages.
+- Confirm the favicon, Apple touch icon, canonical URL, and social preview load from the built client assets.
+- Do not publish private employer records or raw data. Clearly label conceptual art and simulated projects.
 
-```powershell
-git diff --cached
-git commit -m "Update portfolio content and color palette"
-git push origin recruiter-portfolio-refresh
+## Final validation — December 8, 2026
+
+- `bun run build` passed and generated `dist/server/wrangler.json` with Worker name `shannonholmes`, both custom-domain bindings, and `workers_dev: true`.
+- `bunx tsc --noEmit` passed.
+- ESLint passed on the changed portfolio components and route files. The broader directory command also scanned unchanged `src/components/portfolio/Section.tsx` and failed on its existing CRLF/Prettier diagnostics; that file was not changed.
+- `git diff --check` passed; Git printed only LF-to-CRLF conversion notices.
+- Local rendered metadata uses canonical and `og:url` `https://shannonholmes.com/`; `og:image` and `twitter:image` use the absolute primary-domain social-preview URL.
+- All six project cards and images loaded. Each of the six dialogs opened with six detail sections; category filters and active project links remain present. The seven-position professional experience timeline remained intact.
+- Favicon variants, Apple touch icon, social-sharing image, and résumé returned HTTP 200 locally. The résumé remained 93,909 bytes with the SHA-256 above.
+- Widths 1440, 768, 390, and 320 CSS pixels showed no horizontal document overflow. A delayed-JavaScript check confirmed the server-rendered logo intro is the first view and the portfolio stays hidden before hydration; the metallic-gold bar fills over 8 seconds and the site then opens. Skip and reduced-motion behavior were verified, with no hydration or browser errors. Dialog Escape dismissal, timeline keyboard controls, navigation, and empty/invalid contact validation were also checked; contact continues to open an email draft rather than send a message.
+- Both custom domains and the existing `workers.dev` address returned HTTP 200 with TLS verification successful and no redirects. Their current production HTML still identifies the older portfolio, so this is not evidence that the release candidate is deployed.
+
+## Cloudflare deployment review
+
+The authorized Worker-name correction has been applied to `wrangler.jsonc`:
+
+```json
+"name": "shannonholmes",
+"workers_dev": true,
+"routes": [
+  { "pattern": "shannonholmes.com", "custom_domain": true },
+  { "pattern": "www.shannonholmes.com", "custom_domain": true }
+]
 ```
 
-If working on a different branch, substitute that branch name. For a new branch's first push, use `git push -u origin <branch-name>`. Do not commit secrets, environment files or node_modules. If nothing changed, no commit is necessary.
+The explicit custom-domain bindings match the two domains already connected in Cloudflare. `workers_dev: true` retains the existing Worker URL. These are repository configuration changes only; no Cloudflare dashboard settings or infrastructure were changed.
 
-## 9. Review and publish
+Cloudflare's [Custom Domains documentation](https://developers.cloudflare.com/workers/configuration/routing/custom-domains/) permits managing bindings through the dashboard or Wrangler. Wrangler now records the existing bindings as configuration; subsequent deployments should be checked against the dashboard to confirm they remain attached to the existing Worker. See Cloudflare's [source-of-truth guidance](https://developers.cloudflare.com/workers/wrangler/configuration/#source-of-truth).
 
-1. Review the pull request's Files changed tab and checks: https://github.com/sholmes8/shannon-holmes-portfolio/pull/3
-2. Verify the actual production Worker name, Git integration, deployment branch and deployment command in Cloudflare first. The repository's configured Worker name (`shannon-holmes-portfolio`) differs from the currently shared public URL's Worker name (`shannonholmes`); do not assume they are interchangeable.
-3. Confirm whether merging `main` triggers automatic deployment. If it does, merge only when ready for production. If not, follow the verified existing Worker's deployment process.
-4. Record the currently working deployment in Cloudflare so you have a rollback option.
-5. After publishing, visit the original public URL and verify the website, PDF and contact links again.
+`package.json` has no deploy script; the configured Workers Builds command is `npx wrangler deploy`. `vite.config.ts` selects the TanStack server entry. Keep the Cloudflare dashboard's confirmed `main` production branch and non-production build setting intact.
 
-Do not run a guessed `wrangler deploy` command, delete an existing Worker, force-push, or merge before reviewing. If the deployment fails, inspect logs and use the verified Cloudflare rollback option if necessary.
+## Approval, merge, and publication safeguards
 
-## 10. Custom domain (optional)
+1. Review `git status`, the complete diff, the current README, and the changelog. Do not stage unrelated `src/routeTree.gen.ts` generated-file changes.
+2. Obtain explicit approval before staging, committing, pushing, merging, creating `v2.0.0`, or deploying.
+3. Before the approved deployment, confirm that the Cloudflare configuration still targets Worker `shannonholmes`, repository `sholmes8/shannon-holmes-portfolio`, and production branch `main`.
+4. Deploy only the approved commit using the configured build/deploy commands. Do not create another Worker or modify Cloudflare infrastructure.
+5. After deployment, verify the release on both custom domains and the existing `workers.dev` URL; check canonical/social tags, résumé preview/download, project links and images, contact behavior, responsive layout, accessibility, and browser console.
+6. Publish GitHub Release `v2.0.0` only after deployment and production checks succeed. Record the deployed commit and actual verification results; keep `v2.0.0-rc.1` as the engineering checkpoint.
 
-Use Cloudflare Registrar to check availability and price. Attach the purchased domain to the existing production Worker through its custom domain settings. Verify HTTPS and the new URL before updating the resume, LinkedIn or GitHub. Keep the existing workers.dev URL working for previously submitted applications. Domain availability, cost and production configuration must be checked separately.
-
-## Current checkpoint — December 2026
-
-The repository was cloned into Downloads and the content-refresh branch exists remotely. The original draft includes professional content and monochrome styling updates; subsequent local edits, if any, have not been inspected. A previous npm dependency installation failed, so Bun is the preferred package manager. The editorial design direction has been proposed, including glossy gold “WHO IS” lettering, and is to be developed on a separate branch. Confirm the local branch and worktree before continuing. No editorial implementation, successful production build, final resume replacement, custom-domain configuration, or production deployment is assumed complete.
+Do not report the release candidate as production until those deployment and post-deployment checks have completed.

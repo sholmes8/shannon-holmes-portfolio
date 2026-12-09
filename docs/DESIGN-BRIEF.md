@@ -28,11 +28,11 @@ The approved HTML reference above is authoritative for layout, copy, colors, typ
 7. Beyond the Code
 8. Let's Connect
 
-Preserve the reference's copy and section order. Include all eight professional experiences and dates, six filterable project features, an integrated résumé preview/download (no résumé navigation tab), responsive desktop/mobile navigation, horizontal chronology, and two-column contact form/direct contact. The form opens an email draft and must never claim a message was delivered. Retain the statement “Available for thoughtful collaboration and aligned opportunities.”
+Preserve the reference's copy and section order. Include the seven current professional positions and dates, six filterable project features, an integrated résumé preview/download (no résumé navigation tab), responsive desktop/mobile navigation, horizontal chronology, and two-column contact form/direct contact. Keep Builders Club Instructor in the leadership content, not the dated professional chronology. The form opens an email draft and must never claim a message was delivered. Retain the statement “Available for thoughtful collaboration and aligned opportunities.”
 
 ## Implementation boundaries
 
-- Keep work on `editorial-luxury-resume-reveal`. Leave production, deployment settings, dependency versions, and Cloudflare configuration unchanged.
+- Keep work on `editorial-luxury-resume-reveal`. Preserve production infrastructure and dashboard settings. Update only repository-side Wrangler configuration as explicitly approved; do not deploy without approval.
 - Keep the existing route and native functional anchors/links. Do not edit generated `src/routeTree.gen.ts` by hand.
 - Retain semantic HTML, visible keyboard focus, dialog keyboard behavior, form validation, and reduced-motion behavior.
 - Do not fabricate accomplishments or disclose confidential government information.

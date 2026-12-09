@@ -86,12 +86,56 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
           "An exploration of technology, creativity, innovation, and the woman behind the work.",
       },
       { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary" },
+      {
+        property: "og:url",
+        content: "https://shannonholmes.com/",
+      },
+      {
+        property: "og:image",
+        content: "https://shannonholmes.com/portfolio-social-preview.jpg",
+      },
+      { property: "og:image:type", content: "image/jpeg" },
+      { property: "og:image:width", content: "1200" },
+      { property: "og:image:height", content: "630" },
+      {
+        property: "og:image:alt",
+        content:
+          "The Professional Edition portfolio with approved gold Shannon Holmes and SH artwork.",
+      },
+      { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:title", content: "Shannon Holmes — The Professional Edition" },
+      {
+        name: "twitter:description",
+        content:
+          "An exploration of technology, creativity, innovation, and the woman behind the work.",
+      },
+      {
+        name: "twitter:image",
+        content: "https://shannonholmes.com/portfolio-social-preview.jpg",
+      },
     ],
     links: [
       {
         rel: "stylesheet",
         href: appCss,
+      },
+      { rel: "icon", href: "/favicon.ico", sizes: "any" },
+      {
+        rel: "icon",
+        type: "image/png",
+        sizes: "16x16",
+        href: "/favicon-16.png",
+      },
+      {
+        rel: "icon",
+        type: "image/png",
+        sizes: "32x32",
+        href: "/favicon-32.png",
+      },
+      {
+        rel: "apple-touch-icon",
+        sizes: "180x180",
+        href: "/apple-touch-icon.png",
       },
     ],
   }),
@@ -102,12 +146,19 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 });
 
 function RootShell({ children }: { children: React.ReactNode }) {
+  // The boot script applies a class before hydration to prevent the page flashing.
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <head>
         <HeadContent />
       </head>
       <body>
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              'if (window.location.pathname === "/" && !window.location.hash && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) { document.documentElement.classList.add("intro-pending", "intro-active"); }',
+          }}
+        />
         {children}
         <Scripts />
       </body>

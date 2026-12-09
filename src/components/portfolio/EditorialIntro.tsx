@@ -1,12 +1,14 @@
-import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useCallback, useLayoutEffect, useRef, useState } from "react";
 import monogram from "@/assets/editorial-monogram.webp";
+
+const INTRO_DURATION_MS = 8_000;
 
 interface EditorialIntroProps {
   onActiveChange: (active: boolean) => void;
 }
 
 export function EditorialIntro({ onActiveChange }: EditorialIntroProps) {
-  const [visible, setVisible] = useState(false);
+  const [visible, setVisible] = useState(true);
   const [exiting, setExiting] = useState(false);
   const screenRef = useRef<HTMLDivElement>(null);
   const skipRef = useRef<HTMLButtonElement>(null);
@@ -29,21 +31,29 @@ export function EditorialIntro({ onActiveChange }: EditorialIntroProps) {
     }, 320);
   }, [onActiveChange]);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (window.location.hash || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      document.documentElement.classList.remove("intro-pending");
+      setVisible(false);
       return;
     }
 
     finishing.current = false;
-    setVisible(true);
     onActiveChange(true);
-    const timer = window.setTimeout(finish, 1750);
+    const timer = window.setTimeout(finish, INTRO_DURATION_MS);
     return () => window.clearTimeout(timer);
   }, [finish, onActiveChange]);
 
   useLayoutEffect(() => {
-    if (!visible) return;
+    if (
+      !visible ||
+      window.location.hash ||
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
+      return;
+    }
     document.documentElement.classList.add("intro-active");
+    document.documentElement.classList.remove("intro-pending");
     skipRef.current?.focus({ preventScroll: true });
     return () => document.documentElement.classList.remove("intro-active");
   }, [visible]);
@@ -57,6 +67,12 @@ export function EditorialIntro({ onActiveChange }: EditorialIntroProps) {
       role="dialog"
       aria-modal="true"
       aria-label="Opening introduction"
+      onKeyDown={(event) => {
+        if (event.key === "Escape") {
+          event.preventDefault();
+          finish();
+        }
+      }}
     >
       <div className="intro-mast">
         <strong>The Professional Edition</strong>
@@ -69,7 +85,12 @@ export function EditorialIntro({ onActiveChange }: EditorialIntroProps) {
           Loading the profile
         </div>
         <div className="intro-track" aria-hidden="true">
-          <span />
+          <span
+            className="intro-progress"
+            onAnimationEnd={(event) => {
+              if (event.animationName === "introProgress") finish();
+            }}
+          />
         </div>
       </div>
       <button

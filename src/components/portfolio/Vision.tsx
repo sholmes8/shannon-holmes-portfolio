@@ -1,27 +1,27 @@
 const capabilities = [
   {
     title: "Software Engineering",
-    description: "React, TypeScript, JavaScript, Node.js, Java, C#",
+    description: "Java, Python, JavaScript, C#, C++, Kotlin, HTML/CSS",
   },
   {
-    title: "Quality & Testing",
-    description: "Test execution, debugging, API testing, Postman",
+    title: "Application Development",
+    description: "React, Node.js, Express.js, REST APIs, OpenAI API",
   },
   {
     title: "Data & Analytics",
-    description: "SQL, Excel, data analysis, relational databases",
+    description: "SQL, PostgreSQL, MySQL, SQLite, Power BI, Tableau, Excel",
   },
   {
-    title: "Systems & IT",
-    description: "Windows, networking fundamentals, enterprise systems",
+    title: "Systems & Networking",
+    description: "Windows, TCP/IP, DNS, DHCP, LAN/WAN, wireless networking",
   },
   {
     title: "Development Tools",
-    description: "Git, GitHub, Jira, VS Code, Jenkins",
+    description: "Git, GitHub, Jira, Postman, Jenkins, VS Code, ServiceNow, Android Studio",
   },
   {
-    title: "Product & Design",
-    description: "UI development, workflows, human-centered design",
+    title: "Quality & Delivery",
+    description: "Software QA, test execution, defect analysis, debugging, Agile/Scrum, SDLC",
   },
 ];
 

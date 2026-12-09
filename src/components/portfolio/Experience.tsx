@@ -13,56 +13,49 @@ const experience: ExperienceRecord[] = [
     organization: "VetsEZ",
     role: "Full Stack Developer Intern",
     description:
-      "Software testing, debugging, and enterprise technology support for federal healthcare systems, with a focus on software reliability and collaborative development.",
-  },
-  {
-    period: "Aug 2026 – Oct 2026",
-    organization: "Solvers Problems",
-    role: "Builders Club Instructor",
-    description:
-      "Facilitated hands-on STEM learning activities for elementary school students. Guided collaborative problem-solving and explained technical concepts in accessible terms.",
+      "Execute automated test suites, validate functionality, identify defects, debug issues, and review code for federal healthcare systems while collaborating with engineering teams using Jira, GitHub, and Agile/Scrum.",
   },
   {
     period: "Oct 2025 – Jun 2026",
-    organization: "Cogency Global",
+    organization: "Cogency Global Inc.",
     role: "Fulfillment Specialist",
     description:
-      "Managed business workflows and conflict-of-interest disclosures, developing standardized review protocols and structured tracking.",
+      "Processed 1,000+ corporate filings and compliance records, validated filing data, resolved discrepancies, and recommended workflow improvements to support accurate records and regulatory compliance.",
   },
   {
     period: "Apr 2025 – Dec 2025",
     organization: "Reston Radiology Consultants",
     role: "Front Desk Associate",
     description:
-      "Managed patient scheduling, electronic medical records, and healthcare data entry. Verified insurance information and maintained secure, accurate patient documentation.",
+      "Coordinated patient appointments and front-office operations, updated electronic medical records, verified insurance eligibility, and maintained secure patient documentation.",
   },
   {
     period: "Jun 2024 – Dec 2024",
     organization: "Florida State University",
     role: "Information Technology Assistant",
     description:
-      "Resolved hardware, software, and network support requests in a university IT environment. Configured workstations, operating systems, and applications; documented technical resolutions.",
+      "Resolved 100+ hardware, software, and end-user support requests; troubleshot TCP/IP, DNS, DHCP, LAN/WAN, and wireless connectivity; configured Windows systems and documented resolutions.",
   },
   {
     period: "May 2024 – Nov 2024",
     organization: "Delvepoint / IRB Search",
     role: "Customer Service & Compliance Analyst",
     description:
-      "Validated structured compliance data and resolved inconsistencies. Automated FTP/SFTP integrity checks and generated operational reports to support data accuracy.",
+      "Validated compliance data for 1,000+ client records, reconciled inconsistencies, automated FTP/SFTP integrity checks, and generated operational reports.",
   },
   {
     period: "Jun 2020 – May 2024",
     organization: "Heritage Family Practice",
     role: "Healthcare & Data Operations Specialist",
     description:
-      "Managed and validated patient records in NextGen EMR while supporting HIPAA compliance. Assisted with electronic record migration, scheduling, and insurance verification.",
+      "Managed 2,000+ NextGen EMR patient records while supporting HIPAA compliance; assisted with electronic health record migration, scheduling, and insurance verification.",
   },
   {
     period: "Jan 2021 – May 2022",
     organization: "Boost Mobile",
     role: "Mobile Expert",
     description:
-      "Diagnosed and resolved mobile device hardware, software, and connectivity issues. Configured smartphones, applications, and account settings.",
+      "Diagnosed mobile device hardware, software, and connectivity issues; configured smartphones and account settings and guided customers on devices and services.",
   },
 ];
 
@@ -73,7 +66,7 @@ interface ExperienceProps {
 export function Experience({ onOpenResume }: ExperienceProps) {
   const trackRef = useRef<HTMLDivElement>(null);
   const targetRef = useRef<number | null>(null);
-  const [count, setCount] = useState("01 / 08");
+  const [count, setCount] = useState("01 / 07");
   const [progress, setProgress] = useState(0);
   const [atStart, setAtStart] = useState(true);
   const [atEnd, setAtEnd] = useState(false);

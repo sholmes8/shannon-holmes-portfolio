@@ -12,16 +12,19 @@ export function About() {
         </div>
         <div className="copy">
           <p>
-            I’m a technologist and creative problem-solver working at the intersection of software,
-            systems, and data—turning complex challenges into thoughtful solutions.
+            Where technology meets imagination, and ideas evolve into enterprise, is where I find my
+            purpose.
           </p>
           <p>
-            With experience in software development, quality assurance, and technical operations, I
-            bring a multidisciplinary perspective to technology.
+            With a multidisciplinary background in software engineering, information technology, and
+            data analytics, I approach complex challenges with technical precision, strategic
+            thinking, and creative ingenuity.
           </p>
           <p>
-            My work blends technical rigor with creative thinking and a focus on building reliable,
-            human-centered products.
+            My pursuits extend beyond the technical—into innovation, entrepreneurship, and the art
+            of transforming vision into execution. I envision a future in which I am not merely
+            adapting to the evolution of technology, but actively shaping its direction through the
+            ideas I pursue, the systems I build, and the opportunities I create.
           </p>
           <div className="gold-line" aria-hidden="true" />
         </div>
@@ -41,9 +44,6 @@ export function About() {
           <div className="label">May 2025</div>
           <h4>Florida A&amp;M University</h4>
           <p>B.S. Computer Information Systems</p>
-          <p>
-            Coursework in programming, databases, systems design, networking and computer security.
-          </p>
         </div>
         <div>
           <div className="index">Professional learning</div>

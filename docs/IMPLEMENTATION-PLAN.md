@@ -8,7 +8,7 @@
 
 - Integrate the approved eight-section editorial layout into the existing TanStack Start homepage and keep its existing route.
 - Extract the embedded liquid-gold wordmark, matching `SH` monogram, two personal photographs, and approved CSS into local assets/styles.
-- Implement responsive navigation, the reduced-motion-aware opening screen and Skip Intro, reveal/read-progress effects, text-only snapshot, profile/story/education, six project filters and feature dialogs, eight-entry horizontal experience timeline, technical index, Beyond the Code, and the two-column correspondence section.
+- Implement responsive navigation, the reduced-motion-aware opening screen and Skip Intro, reveal/read-progress effects, text-only snapshot, profile/story/education, six project filters and feature dialogs, seven-position horizontal experience timeline, technical index, Beyond the Code, and the two-column correspondence section.
 - Preview and download the existing public résumé PDF without adding a résumé navigation tab.
 - Preserve functional anchors and outbound links; retain a validated `mailto:` fallback with clear non-delivery status.
 - Update the final design brief, this plan, and the changelog.

@@ -3,7 +3,7 @@ export function BeyondCode() {
     <section className="section reveal" id="beyond" aria-labelledby="beyond-title">
       <div className="section-top">
         <div>
-          <div className="index">05 / Leadership &amp; enterprise</div>
+          <div className="index">05 / Leadership &amp; Enterprise</div>
           <h2 className="display" id="beyond-title">
             Beyond the Code.
           </h2>
@@ -12,19 +12,29 @@ export function BeyondCode() {
 
       <div className="lead-grid">
         <article>
-          <div className="index">Leadership &amp; community</div>
+          <div className="index">Leadership &amp; Community</div>
           <h3>Creating space for others.</h3>
           <p>
-            Women in STEM leadership, STEM education, collegiate athletics and cheerleading
-            coaching.
+            President of Women in STEM at Florida A&amp;M University, Builders Club Instructor at
+            Solvers Problems, Assistant Cheerleading Coach at Tallahassee Super Squad Cheer, and
+            founder of The Next Chapter HBCU Freshman Giveaway.
+          </p>
+          <p>
+            Committed to mentorship, education, and creating opportunities that empower the next
+            generation to learn, lead, and succeed.
           </p>
         </article>
         <article>
-          <div className="index">Entrepreneurship &amp; vision</div>
+          <div className="index">Entrepreneurship &amp; Vision</div>
           <h3>Building with purpose.</h3>
           <p>
-            Exploring the intersection of technology, design and entrepreneurship through STYLZ
-            Studios and STYLZ Pro.
+            Driven by an entrepreneurial spirit and a vision for the intersection of technology,
+            design, and business. My ambitions extend toward software entrepreneurship, product
+            innovation, and the development of transformative digital solutions.
+          </p>
+          <p>
+            Focused on turning ideas into sustainable ventures that create value, challenge
+            conventions, and inspire progress.
           </p>
         </article>
       </div>
@@ -34,7 +44,6 @@ export function BeyondCode() {
         <br />
         Creativity with intention.
       </blockquote>
-      <div className="tiny muted">Editorial concept statement</div>
     </section>
   );
 }
