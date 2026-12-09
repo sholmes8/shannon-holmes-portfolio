@@ -1,5 +1,5 @@
 import { useCallback, useLayoutEffect, useRef, useState } from "react";
-import monogram from "@/assets/editorial-monogram.webp";
+const monogram = "/editorial-monogram-transparent.png";
 
 const INTRO_DURATION_MS = 8_000;
 
