@@ -1,4 +1,23 @@
-import { useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
+
+type Turnstile = {
+  render(element: HTMLElement, options: {
+    sitekey: string;
+    action: string;
+    appearance: "interaction-only";
+    size: "flexible";
+    callback: () => void;
+    "expired-callback": () => void;
+    "error-callback": () => void;
+  }): string;
+  getResponse(id: string): string | undefined;
+  reset(id: string): void;
+  remove(id: string): void;
+};
+
+function getTurnstile() {
+  return (window as Window & { turnstile?: Turnstile }).turnstile;
+}
 
 interface ContactProps {
   onOpenResume: () => void;
@@ -6,29 +25,119 @@ interface ContactProps {
 
 export function Contact({ onOpenResume }: ContactProps) {
   const [status, setStatus] = useState("");
+  const [sending, setSending] = useState(false);
+  const [verified, setVerified] = useState(false);
+  const [widgetError, setWidgetError] = useState(false);
+  const widget = useRef<HTMLDivElement>(null);
+  const widgetId = useRef<string | null>(null);
+  const submitting = useRef(false);
 
-  const onSubmit = (event: FormEvent<HTMLFormElement>) => {
+  useEffect(() => {
+    let active = true;
+    const render = () => {
+      const turnstile = getTurnstile();
+      if (!active || !widget.current || !turnstile || widgetId.current !== null) return;
+      try {
+        widgetId.current = turnstile.render(widget.current, {
+          sitekey: "0x4AAAAAAGoBewomHq9YN6ZO",
+          action: "contact",
+          appearance: "interaction-only",
+          size: "flexible",
+          callback: () => {
+            if (active) {
+              setVerified(true);
+              setWidgetError(false);
+            }
+          },
+          "expired-callback": () => {
+            if (active) setVerified(false);
+          },
+          "error-callback": () => {
+            if (active) {
+              setVerified(false);
+              setWidgetError(true);
+            }
+          },
+        });
+      } catch {
+        if (active) setWidgetError(true);
+      }
+    };
+    const failed = () => {
+      if (active) setWidgetError(true);
+    };
+    let script = document.querySelector<HTMLScriptElement>("script[data-contact-turnstile]");
+    if (getTurnstile()) {
+      render();
+    } else {
+      if (!script) {
+        script = document.createElement("script");
+        script.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
+        script.async = true;
+        script.dataset.contactTurnstile = "true";
+        script.addEventListener("load", render);
+        script.addEventListener("error", failed);
+        document.head.appendChild(script);
+      } else {
+        script.addEventListener("load", render);
+        script.addEventListener("error", failed);
+      }
+    }
+    return () => {
+      active = false;
+      script?.removeEventListener("load", render);
+      script?.removeEventListener("error", failed);
+      if (widgetId.current !== null) {
+        getTurnstile()?.remove(widgetId.current);
+        widgetId.current = null;
+      }
+    };
+  }, []);
+
+  const onSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     const form = event.currentTarget;
-    if (!form.reportValidity()) return;
+    if (submitting.current || !form.reportValidity()) return;
+    const turnstile = getTurnstile();
+    const id = widgetId.current;
+    const token = id !== null ? turnstile?.getResponse(id) : undefined;
+    if (!token) {
+      setStatus("Please complete the security verification or use the direct contact email.");
+      return;
+    }
 
     const data = new FormData(form);
     const value = (key: string) => String(data.get(key) ?? "").trim();
-    const subject = `Portfolio correspondence — ${value("name")}`;
-    const company = value("company");
-    const body = [
-      `Name: ${value("name")}`,
-      `Email: ${value("email")}`,
-      ...(company ? [`Company / Role: ${company}`] : []),
-      "",
-      value("message"),
-    ].join("\n");
-    const url = `mailto:contact@shannonholmes.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-
-    setStatus(
-      "Your email draft is ready to open. Please send it from your email application; this website has not sent a message.",
-    );
-    window.location.href = url;
+    submitting.current = true;
+    setSending(true);
+    setStatus("Sending your message…");
+    try {
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: value("name"),
+          email: value("email"),
+          company: value("company"),
+          message: value("message"),
+          token,
+        }),
+      });
+      const result = (await response.json()) as { message?: string };
+      if (response.ok) {
+        form.reset();
+        setStatus(result.message ?? "Thank you for reaching out. Your message has been sent.");
+      } else {
+        setStatus(result.message ?? "Your message could not be sent. Please try again.");
+      }
+    } catch {
+      setStatus("Delivery could not be confirmed. Please try again or use the direct contact email.");
+    } finally {
+      setVerified(false);
+      if (widgetId.current !== null) getTurnstile()?.reset(widgetId.current);
+      submitting.current = false;
+      setSending(false);
+    }
   };
 
   return (
@@ -48,6 +157,9 @@ export function Contact({ onOpenResume }: ContactProps) {
           className="correspondence-form"
           id="correspondence-form"
           onSubmit={onSubmit}
+          method="post"
+          action="/api/contact"
+          aria-busy={sending}
           aria-labelledby="contact-form-title"
         >
           <h3 id="contact-form-title">Start a conversation.</h3>
@@ -101,10 +213,23 @@ export function Contact({ onOpenResume }: ContactProps) {
               />
             </div>
           </div>
+          <div ref={widget} aria-label="Security verification" />
+          {widgetError && (
+            <p className="note" role="status">
+              Security verification could not load. Refresh the page or use the direct contact email.
+            </p>
+          )}
           <div className="correspondence-actions">
-            <p id="contact-note">Opens your email application to send your message.</p>
-            <button className="button send-message" type="submit" aria-describedby="contact-note">
-              Send Message{" "}
+            <p id="contact-note">
+              Send your message directly, without opening an email application.
+            </p>
+            <button
+              className="button send-message"
+              type="submit"
+              disabled={sending || !verified}
+              aria-describedby="contact-note"
+            >
+              {sending ? "Sending…" : "Send Message"}{" "}
               <span className="arrow" aria-hidden="true">
                 →
               </span>
