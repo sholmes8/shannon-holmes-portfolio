@@ -1774,3 +1774,27 @@ dialog p {
 .mast .mast-monogram img {
   mask-image: none;
 }
+
+/* Mobile Safari intro rendering hotfix */
+@supports (-webkit-touch-callout: none) {
+  .intro-screen {
+    color-scheme: only light;
+    background: #f7eddd;
+    color: #171512;
+  }
+
+  .intro-screen::before {
+    display: none;
+  }
+
+  .intro-center .intro-name {
+    filter: brightness(1.09) saturate(0.9);
+    mix-blend-mode: multiply;
+    mask-image: none;
+  }
+
+  .intro-skip:focus-visible {
+    outline: 1px solid #9c6c24;
+    outline-offset: 3px;
+  }
+}
