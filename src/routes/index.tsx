@@ -42,7 +42,8 @@ const profileStructuredData = {
     ],
     "sameAs": [
       "https://github.com/sholmes8",
-      "https://www.linkedin.com/in/Shannon-Holmes-"
+      "https://www.linkedin.com/in/Shannon-Holmes-",
+      "https://dribbble.com/shannon-holmes"
     ]
   }
 };
