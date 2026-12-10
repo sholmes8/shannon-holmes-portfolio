@@ -72,18 +72,18 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Shannon Holmes — The Professional Edition" },
+      { title: "Shannon Holmes | Software Engineering & Technology Portfolio" },
       {
         name: "description",
         content:
-          "An exploration of technology, creativity, innovation, and the woman behind the work.",
+          "Explore Shannon Holmes's professional portfolio, featuring software engineering, full-stack development, IT, data analytics, and technology entrepreneurship.",
       },
       { name: "author", content: "Shannon Holmes" },
-      { property: "og:title", content: "Shannon Holmes — The Professional Edition" },
+      { property: "og:title", content: "Shannon Holmes | Software Engineering & Technology Portfolio" },
       {
         property: "og:description",
         content:
-          "An exploration of technology, creativity, innovation, and the woman behind the work.",
+          "Explore Shannon Holmes's professional portfolio, featuring software engineering, full-stack development, IT, data analytics, and technology entrepreneurship.",
       },
       { property: "og:type", content: "website" },
       {
@@ -103,11 +103,11 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
           "The Professional Edition portfolio with approved gold Shannon Holmes and SH artwork.",
       },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:title", content: "Shannon Holmes — The Professional Edition" },
+      { name: "twitter:title", content: "Shannon Holmes | Software Engineering & Technology Portfolio" },
       {
         name: "twitter:description",
         content:
-          "An exploration of technology, creativity, innovation, and the woman behind the work.",
+          "Explore Shannon Holmes's professional portfolio, featuring software engineering, full-stack development, IT, data analytics, and technology entrepreneurship.",
       },
       {
         name: "twitter:image",
