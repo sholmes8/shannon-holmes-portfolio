@@ -285,6 +285,20 @@ export function Contact({ onOpenResume }: ContactProps) {
                 ↗
               </span>
             </a>
+            <a
+              className="correspondence-link"
+              href="https://dribbble.com/shannon-holmes"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <span>
+                <span className="label">Dribbble</span>
+                <span className="contact-value">Explore my design work</span>
+              </span>
+              <span className="arrow" aria-hidden="true">
+                ↗
+              </span>
+            </a>
             <button className="correspondence-link" type="button" onClick={onOpenResume}>
               <span>
                 <span className="label">Résumé</span>
